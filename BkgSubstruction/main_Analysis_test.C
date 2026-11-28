@@ -39,8 +39,8 @@ int main(int argc, char*argv[]){
 
 	std::vector<std::string> InputFile_SameEvent; 
 	//-----------
-	for(int i=0; i <2;i++){
-	//for(int i=0; i <FileList.size();i++){
+	//for(int i=0; i <2;i++){
+	for(int i=0; i <FileList.size();i++){
 		InputFile_SameEvent.push_back(FileList[i]);      // Same Event
 	}
 	
