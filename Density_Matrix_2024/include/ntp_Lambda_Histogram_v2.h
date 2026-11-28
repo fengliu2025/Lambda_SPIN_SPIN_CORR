@@ -141,7 +141,7 @@ void ntp_Lambda_Histogram::InitHitogram(){
 	h1D_pair_Eta   = new TH1D("h1D_pair_Eta","h1D_pair_Eta",100,-3,3);
 	h1D_pair_Phi   = new TH1D("h1D_pair_Phi","h1D_pair_Phi",100,-2*TMath::Pi(),2*TMath::Pi());
 	h1D_pair_Mass  = new TH1D("h1D_pair_Mass","h1D_pair_Mass",120,1.07,1.20);
-	h1D_pair_charge= new TH1D("h1D_pair_charge","h1D_pair_charge",5,,-2.5,2.5);
+	h1D_pair_charge= new TH1D("h1D_pair_charge","h1D_pair_charge",5,-2.5,2.5);
 
 	h1D_p1_dca     = new TH1D("h1D_p1_dca","h1D_p1_dca",100,-1,1);
 	h1D_p2_dca     = new TH1D("h1D_p2_dca","h1D_p2_dca",100,-1,1);
