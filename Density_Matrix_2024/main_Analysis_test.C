@@ -24,14 +24,14 @@ int main(int argc, char*argv[]){
 	std::vector<std::string> FileName;
 	
 	//std::ifstream filelist("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_July27_v1/MiddleTree/filelist.txt");
-	std::ifstream filelist("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data/MiddleTree/filelist.txt");
-	//std::ifstream filelist("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/LSTree/filelist.txt");
+	//std::ifstream filelist("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data/MiddleTree/filelist.txt");
+	std::ifstream filelist("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/LSTree/filelist.txt");
 	if (!filelist.is_open()) {
 		std::cerr <<"can't open the file" <<std::endl;
 	}
 	//std::string directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_July27_v1/MiddleTree/";
-	std::string directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data/MiddleTree/";
-	//std::string directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/LSTree/";
+	//std::string directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data/MiddleTree/";
+	std::string directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/LSTree/";
 	std::string line;
 	
 	while (std::getline(filelist,line)){
@@ -53,20 +53,29 @@ int main(int argc, char*argv[]){
 	std::vector<std::string> s1_tmp; 
 	std::vector<std::string> s2_tmp; 
 
+	std::vector<int> MixIndex;
+	int MidIndex = file_Index;
+	if(MidIndex < 2) MidIndex = 2; 
+	if(MidIndex > (FileList.size -3) ) MidIndex = FileList.size -3; 
+	for(int i=-2 ; i < 3;i ++){
+		s1_tmp.push_back(FileList[MidIndex+i]);
+	}
 
-	s1_tmp.push_back(FileList[file_Index]);
+
+	//s1_tmp.push_back(FileList[file_Index]);
+	
 
 
 	//std::string MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_July27_v1/MiddleTree_MixTree/";
 	//std::string MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data/MiddleTree_MixTree/";
-	std::string MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree_MixTree/";
-	//std::string MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/LSTree_MixTree/";
+	//std::string MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree_MixTree/";
+	std::string MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/LSTree_MixTree/";
 	std::string s1 = FileName[file_Index];
 
 	
 
 	
-	
+	/*
 	std::string s2 = FileName[file_Index];
 	std::size_t pos = s1.rfind(".root");
 
@@ -77,7 +86,15 @@ int main(int argc, char*argv[]){
 
 	
 	s2_tmp.push_back(MixTreeDir+s1+"/"+s2);
-	
+	*/
+	std::size_t pos = s1.rfind(".root");
+	if (pos != std::string::npos) {
+    	s1.erase(pos);
+	}
+	for(int i=-2 ; i < 3;i ++){
+		std::string s2 = FileName[MidIndexi+i];
+		s2_tmp.push_back(MixTreeDir+s1+"/"+s2);
+	}
 	
 
 

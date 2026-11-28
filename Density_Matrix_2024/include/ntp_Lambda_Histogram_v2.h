@@ -37,7 +37,7 @@ public :
 	TH1D *h1D_pair_Eta;
 	TH1D *h1D_pair_Phi;
 	TH1D *h1D_pair_Mass;
-
+	TH1D *h1D_pair_charge;
 	//cut distribution
 	TH1D *h1D_p1_dca;
 	TH1D *h1D_p2_dca;
@@ -141,7 +141,7 @@ void ntp_Lambda_Histogram::InitHitogram(){
 	h1D_pair_Eta   = new TH1D("h1D_pair_Eta","h1D_pair_Eta",100,-3,3);
 	h1D_pair_Phi   = new TH1D("h1D_pair_Phi","h1D_pair_Phi",100,-2*TMath::Pi(),2*TMath::Pi());
 	h1D_pair_Mass  = new TH1D("h1D_pair_Mass","h1D_pair_Mass",120,1.07,1.20);
-
+	h1D_pair_charge= new TH1D("h1D_pair_charge","h1D_pair_charge",5,,-2.5,2.5);
 
 	h1D_p1_dca     = new TH1D("h1D_p1_dca","h1D_p1_dca",100,-1,1);
 	h1D_p2_dca     = new TH1D("h1D_p2_dca","h1D_p2_dca",100,-1,1);
@@ -233,7 +233,7 @@ void ntp_Lambda_Histogram::Fill_QAplots(std::vector<int> GoodLambdaFlag){
 		h1D_pair_Eta->Fill(Reader->pair_DCAdaughters[i]);
 		h1D_pair_Phi->Fill(Reader->pair_phi[i]);
 		h1D_pair_Mass->Fill(Reader->pair_mass[i]);
-
+		h1D_pair_charge->Fill(Reader->pair_charge[i]);
 
 
 		h1D_p1_dca->Fill(Reader->p1_dca[i]); 
@@ -392,7 +392,7 @@ void ntp_Lambda_Histogram::Reset(){
 	h1D_pair_Eta->Reset("ICES");
 	h1D_pair_Phi->Reset("ICES");
 	h1D_pair_Mass->Reset("ICES");
-
+	h1D_pair_charge->Reset("ICES");
 	
 
 	for(int i_r=0;i_r < Range_Bin ; i_r ++){
@@ -462,7 +462,7 @@ void ntp_Lambda_Histogram::WriteAll(){
 	h1D_pair_Eta->Write();
 	h1D_pair_Phi->Write();
 	h1D_pair_Mass->Write();
-
+	h1D_pair_charge->Write();
 	h1D_p1_dca ->Write();
 	h1D_p2_dca ->Write();
 	h1D_pair_dca->Write();
