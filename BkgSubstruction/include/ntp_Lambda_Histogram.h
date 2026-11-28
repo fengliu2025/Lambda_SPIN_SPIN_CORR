@@ -7,7 +7,7 @@
 #include <TFile.h>
 #include <TMath.h>
 #include <TLorentzVector.h>
-
+#include <TRandom.h>
 
 #include <string>
 #include <iostream>
@@ -85,7 +85,7 @@ public :
 	int Find_PtBin(double Pt);
 	int Find_IsUS(int charge);
 	int Find_PairTypeBin(int proton1_ch,int proton2_ch);
-	int Find_PairRangeBin(TLorentzVector Lambda_j, TLorentzVector Lambda_j);
+	int Find_PairRangeBin(TLorentzVector Lambda_i, TLorentzVector Lambda_j);
 
 	void Fill_Mass2D(int i_lambda,int j_lambda);
 
@@ -162,7 +162,7 @@ void ntp_Lambda_Histogram::InitHitogram(){
 				for(int i4 =0; i4 < 2; i4++){
 					for(int i5=0; i5<2; i5++){
 						for(int i6=0; i6 < Range_Bin; i6++){
-							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6] = new TH2D(Form("h2D_L1L2Mass2D_%d_%d_%d_%d_%d_%D",i1,i2,i3,i4,i5,i6),Form("h2D_L1L2Mass2D_%d_%d_%d_%d_%d_%D",i1,i2,i3,i4,i5,i6),,1000,1.07,1.20, 1000,1.07,1.20);
+							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6] = new TH2D(Form("h2D_L1L2Mass2D_%d_%d_%d_%d_%d_%D",i1,i2,i3,i4,i5,i6),Form("h2D_L1L2Mass2D_%d_%d_%d_%d_%d_%D",i1,i2,i3,i4,i5,i6),1000,1.07,1.20, 1000,1.07,1.20);
 						}
 					}
 				}
@@ -256,7 +256,7 @@ void ntp_Lambda_Histogram::Fill_QAplots(std::vector<int> GoodLambdaFlag){
 
 int ntp_Lambda_Histogram::Find_PtBin(double Pt){
 	int pt_bin =-1;
-	for(i=0;i<Pt_Bin;i++){
+	for(int i=0;i<Pt_Bin;i++){
 		if(Pt > Pt_Low[i] && Pt < Pt_High[i]) pt_bin = i;
 	}
 	return pt_bin;
@@ -275,7 +275,7 @@ int ntp_Lambda_Histogram::Find_PairTypeBin(int proton1_ch,int proton2_ch){
 
 }
 
-int ntp_Lambda_Histogram::Find_PairRangeBin(TLorentzVector Lambda_j, TLorentzVector Lambda_j){
+int ntp_Lambda_Histogram::Find_PairRangeBin(TLorentzVector Lambda_i, TLorentzVector Lambda_j){
 	double delta_phi = TMath::ACos(TMath::Cos( Lambda_i.Phi()- Lambda_j.Phi() ) );
 	double delta_rapidity = TMath::Abs( Lambda_i.Rapidity()- Lambda_j.Rapidity()  );
 	double delta_R = TMath::Sqrt( delta_phi *delta_phi + delta_rapidity * delta_rapidity  );
