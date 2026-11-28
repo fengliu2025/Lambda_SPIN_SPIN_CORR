@@ -321,7 +321,7 @@ void ntp_Lambda_Histogram::Fill_Mass2D(int i_lambda, int j_lambda){
 		int tmp_PtBin = Li_PtBin; Li_PtBin = Lj_PtBin; Lj_PtBin = tmp_PtBin;
 		int tmp_IsUS  = Li_IsUS ; Li_IsUS  = Lj_IsUS ; Lj_IsUS  = tmp_IsUS;
 
-		double tmp_Mass = L1Mass; L1Mass = L2Mass;L2Mass = L1Mass;
+		double tmp_Mass = L1Mass; L1Mass = L2Mass;L2Mass = tmp_Mass;
 	}
 	
 	PairType_Bin = TMath::Abs(PairType_Bin)-1;
