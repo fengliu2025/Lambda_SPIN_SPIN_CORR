@@ -162,7 +162,7 @@ void ntp_Lambda_Histogram::InitHitogram(){
 				for(int i4 =0; i4 < 2; i4++){
 					for(int i5=0; i5<2; i5++){
 						for(int i6=0; i6 < Range_Bin; i6++){
-							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6] = new TH2D(Form("h2D_L1L2Mass2D_%d_%d_%d_%d_%d_%D",i1,i2,i3,i4,i5,i6),Form("h2D_L1L2Mass2D_%d_%d_%d_%d_%d_%D",i1,i2,i3,i4,i5,i6),1000,1.07,1.20, 1000,1.07,1.20);
+							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6] = new TH2D(Form("h2D_L1L2Mass2D_%d_%d_%d_%d_%d_%d",i1,i2,i3,i4,i5,i6),Form("h2D_L1L2Mass2D_%d_%d_%d_%d_%d_%D",i1,i2,i3,i4,i5,i6),1000,1.07,1.20, 1000,1.07,1.20);
 						}
 					}
 				}
