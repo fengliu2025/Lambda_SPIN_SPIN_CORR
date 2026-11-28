@@ -56,7 +56,7 @@ int main(int argc, char*argv[]){
 	std::vector<int> MixIndex;
 	int MidIndex = file_Index;
 	if(MidIndex < 2) MidIndex = 2; 
-	if(MidIndex > (FileList.size -3) ) MidIndex = FileList.size -3; 
+	if(MidIndex > (FileList.size() -3) ) MidIndex = FileList.size() -3; 
 	for(int i=-2 ; i < 3;i ++){
 		s1_tmp.push_back(FileList[MidIndex+i]);
 	}
@@ -92,7 +92,7 @@ int main(int argc, char*argv[]){
     	s1.erase(pos);
 	}
 	for(int i=-2 ; i < 3;i ++){
-		std::string s2 = FileName[MidIndexi+i];
+		std::string s2 = FileName[MidIndex+i];
 		s2_tmp.push_back(MixTreeDir+s1+"/"+s2);
 	}
 	
