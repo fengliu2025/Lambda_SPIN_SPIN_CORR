@@ -272,6 +272,7 @@ int ntp_Lambda_Histogram::Find_PairTypeBin(int proton1_ch,int proton2_ch){
 	else if(proton1_ch <0 && proton2_ch > 0 ) return -1;
 	else if(proton1_ch >0 && proton2_ch > 0 ) return 2;
 	else if(proton1_ch <0 && proton2_ch < 0 ) return 3;
+	else return 0;
 
 }
 
@@ -290,8 +291,8 @@ int ntp_Lambda_Histogram::Find_PairRangeBin(TLorentzVector Lambda_i, TLorentzVec
 
 
 void ntp_Lambda_Histogram::Fill_Mass2D(int i_lambda, int j_lambda){
-	int Li_PtBin = Find_PtBin(Reader->pair_pt[i_lambda]); 
-	int Lj_PtBin = Find_PtBin(Reader->pair_pt[j_lambda]);
+	int Li_PtBin = Find_PtBin(Reader->pair_pt[i_lambda]); if(Li_PtBin==-1) return;
+	int Lj_PtBin = Find_PtBin(Reader->pair_pt[j_lambda]); if(Lj_PtBin==-1) return;
 	
 	int Li_IsUS  = Find_IsUS(Reader->pair_charge[i_lambda]);
 	int Lj_IsUS  = Find_IsUS(Reader->pair_charge[j_lambda]);
@@ -301,8 +302,8 @@ void ntp_Lambda_Histogram::Fill_Mass2D(int i_lambda, int j_lambda){
 	TLorentzVector lambda_j;
 	lambda_i.SetPtEtaPhiM(Reader->pair_pt[i_lambda],Reader->pair_eta[i_lambda],Reader->pair_phi[i_lambda],Reader->pair_mass[i_lambda]);
 	lambda_j.SetPtEtaPhiM(Reader->pair_pt[j_lambda],Reader->pair_eta[j_lambda],Reader->pair_phi[j_lambda],Reader->pair_mass[j_lambda]);
-	int PairType_Bin  = Find_PairTypeBin(Reader->p1_ch[i_lambda],Reader->p1_ch[j_lambda]);
-	int PairRange_Bin = Find_PairRangeBin(lambda_i, lambda_j);
+	int PairType_Bin  = Find_PairTypeBin(Reader->p1_ch[i_lambda],Reader->p1_ch[j_lambda]); if(PairType_Bin==0) return ;
+	int PairRange_Bin = Find_PairRangeBin(lambda_i, lambda_j); if(PairRange_Bin==-1)return;
 
 
 	double L1Mass = Reader->pair_mass[i_lambda] ; 
