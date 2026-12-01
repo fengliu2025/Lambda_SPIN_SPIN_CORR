@@ -541,12 +541,12 @@ void ntp_Lambda_Analyzer::Analysis(){
 				TriggerIDList.push_back( SameEvent_Reader->mTrigId[iTrig]);
 			}
 
-
+			std::cout<<"test1"<<std::endl;
 			//------------------------Make some selections on the events-----------------------------
 			if( !EventSelecter->IsGoodEvent(TriggerIDList,SameEvent_Reader->Vz ) ) continue;
 			//------------------------Make some selections on the events-----------------------------
 
-
+			std::cout<<"test2"<<std::endl;
 			//------------------------Identify Goood Lambda-----------------------------
 			std::vector<int> GoodLambdaFlag;
 			for(int i_lambda = 0; i_lambda<SameEvent_Reader->NLambda;i_lambda++){
@@ -565,11 +565,12 @@ void ntp_Lambda_Analyzer::Analysis(){
 				 				   );
 				GoodLambdaFlag.push_back(isGoodLambda);
 			}
+			std::cout<<"test3"<<std::endl;
 			int NGoodLambda = std::accumulate(GoodLambdaFlag.begin(), GoodLambdaFlag.end(), 0);
 			if(NGoodLambda < 2) continue;
 			//------------------------Identify Goood Lambda-----------------------------
 
-		
+			std::cout<<"test4"<<std::endl;
 
 			//Fill Histograms of QA plot;
 			SE_Histogramer->Fill_QAplots(GoodLambdaFlag);
@@ -578,7 +579,7 @@ void ntp_Lambda_Analyzer::Analysis(){
 				if(GoodLambdaFlag[i_lambda]==0)continue;
 			}
 
-
+			std::cout<<"test5"<<std::endl;
 			for(int i_lambda=0;i_lambda < SameEvent_Reader->NLambda;i_lambda++){
 				if( GoodLambdaFlag[i_lambda] == 0) continue;
 				for(int j_lambda=i_lambda+1;j_lambda < SameEvent_Reader->NLambda;j_lambda++){
@@ -589,6 +590,7 @@ void ntp_Lambda_Analyzer::Analysis(){
 					Analyze_Pair(i_lambda,j_lambda,i_event,i_file);
 				}
 			}
+			std::cout<<"test6"<<std::endl;
 
 		}
 		//---------------------------End i_event loop----------------------------
