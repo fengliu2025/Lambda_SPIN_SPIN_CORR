@@ -412,9 +412,10 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		//---------------------------Range Type Classification-------------------------------
 		std::vector<int> Range_Type  = Range_Type_Classifier(&Lambda1,&Lambda2);
 		std::vector<int> NTrks_Type  = NTrks_Type_Classifier(&Lambda1,&Lambda2);
-
+		if(Range_Type.size==0 ||NTrks_Type.size()==0 ) continue;
 		//std::cout<<"test2"<<std::endl;
 		//select the pair mass here 
+
 		std::map<std::string,double> massWindow = LambdaSelecter->ReturnPairMassWindow(SameEvent_Reader->pair_pt[id_Lambda1],SameEvent_Reader->pair_pt[id_Lambda2],Pair_Type,Range_Type[0]);
 		if(Lambda1.M() < massWindow["XLow"] || Lambda1.M() > massWindow["XHigh"] ) return 0;
 		if(Lambda2.M() < massWindow["YLow"] || Lambda2.M() > massWindow["YHigh"] ) return 0;
@@ -532,7 +533,7 @@ void ntp_Lambda_Analyzer::Analysis(){
 		Long64_t N_Events=SameEvent_Reader->fChain->GetEntries();
 		Fill_MixPool(i_file);
 		//---------------------------Ener i_event loop----------------------------
-		for(Long64_t i_event=0;i_event< N_Events;i_event++){
+		for(Long64_t i_event=6000;i_event< N_Events;i_event++){
 			if(i_event%1000==0)std::cout<<"i_event"<<i_event<<std::endl;
 			SameEvent_Reader->fChain->GetEntry(i_event);
 
