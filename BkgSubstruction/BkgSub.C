@@ -48,7 +48,7 @@ void BkgSub(){
 					for(int i5=0; i5<2; i5++){
 						for(int i6=0; i6 < Range_Bin; i6++){
 							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6] = (TH2D*)fin->Get(Form("h2D_L1L2Mass2D_%d_%d_%d_%d_%d_%d",i1,i2,i3,i4,i5,i6));
-							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6]->Rebin2D(2,2);
+							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6]->Rebin2D(4,4);
 							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6]->GetXaxis()->SetRangeUser(1.10,1.20);
 							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6]->GetYaxis()->SetRangeUser(1.10,1.20);
 							
@@ -81,8 +81,7 @@ void BkgSub(){
 				//Get the scale coefficient 
 				double Ratio_USLS = 1.0*h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][0][0][range_bin]->Integral(Bin_Peak_min,Bin_Peak_max,Bin_Ridge_min ,Bin_Ridge_max)/h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][0][1][range_bin]->Integral(Bin_Peak_min,Bin_Peak_max,Bin_Ridge_min ,Bin_Ridge_max);
 				double Ratio_LSUS = 1.0*h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][0][0][range_bin]->Integral(Bin_Ridge_min ,Bin_Ridge_max,Bin_Peak_min,Bin_Peak_max)/h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][1][0][range_bin]->Integral(Bin_Ridge_min ,Bin_Ridge_max,Bin_Peak_min,Bin_Peak_max);
-
-				double Ratio_LSLS = 1.0*h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][0][0][range_bin]->Integral(Bin_Ridge_min ,Bin_Ridge_max,Bin_Ridge_min ,Bin_Ridge_max)/h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][1][1][range_bin]->Integral(Bin_Ridge_min ,Bin_Ridge_max,Bin_Ridge_min ,Bin_Ridge_max);
+  				double Ratio_LSLS = 1.0*h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][0][0][range_bin]->Integral(Bin_Ridge_min ,Bin_Ridge_max,Bin_Ridge_min ,Bin_Ridge_max)/h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][1][1][range_bin]->Integral(Bin_Ridge_min ,Bin_Ridge_max,Bin_Ridge_min ,Bin_Ridge_max);
 				
 				//Get copy of US-US histogram
 				TH2D *h2D_copy = (TH2D*)h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][0][0][range_bin]->Clone(Form("h2D_copy_%d_%d_%d_%d",type_bin,pt1_bin,pt2_bin,range_bin));
@@ -129,9 +128,12 @@ void BkgSub(){
 				MassWindow_XHigh[type_bin][pt1_bin][pt2_bin][range_bin]    = h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][0][0][range_bin]->GetXaxis()->GetBinUpEdge(bin_X_R);
 				MassWindow_YLow[type_bin][pt1_bin][pt2_bin][range_bin]     = h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][0][0][range_bin]->GetYaxis()->GetBinLowEdge(bin_Y_L);
 				MassWindow_YHigh[type_bin][pt1_bin][pt2_bin][range_bin]    = h2D_L1L2Mass2D[type_bin][pt1_bin][pt2_bin][0][0][range_bin]->GetYaxis()->GetBinUpEdge(bin_Y_R);
+				delete h2D_copy;
 			}
 		}
 	}
+
+	h2D_L1L2Mass2D[0][0][0][0][0][0]->ProjectionX()->Draw();
 
 	//output in a .txt file
 	std::string filename = "LLbar.txt";
