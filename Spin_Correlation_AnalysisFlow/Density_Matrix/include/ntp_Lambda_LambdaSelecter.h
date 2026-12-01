@@ -123,10 +123,10 @@ bool ntp_Lambda_LambdaSelecter::InitPairMassWindow(std::string InFile){
     		for(int i2 =0; i2 < Pt_Bin;i2++){
     			for(int i3=0;i3 <Range_Bin;i3++){
 	    			MassWindow_XLow[i0][i1][i2][i3]  = MassWindow_XLow[0][i1][i2][i3];
-					MassWindow_XHigh[i0][Pt_Bin][Pt_Bin][Range_Bin] = MassWindow_XHigh[0][Pt_Bin][Pt_Bin][Range_Bin];
+					MassWindow_XHigh[i0][i1][i2][i3] = MassWindow_XHigh[0][i0][i1][i2][i3];
 
-					MassWindow_YLow[i0][Pt_Bin][Pt_Bin][Range_Bin] = MassWindow_YLow[0][Pt_Bin][Pt_Bin][Range_Bin];
-					MassWindow_YHigh[i0][Pt_Bin][Pt_Bin][Range_Bin] = MassWindow_YHigh[0][Pt_Bin][Pt_Bin][Range_Bin];
+					MassWindow_YLow[i0][i0][i1][i2][i3]= MassWindow_YLow[0][i0][i1][i2][i3];
+					MassWindow_YHigh[i0][i0][i1][i2][i3] = MassWindow_YHigh[0][i0][i1][i2][i3];
 
     			}
     		}
