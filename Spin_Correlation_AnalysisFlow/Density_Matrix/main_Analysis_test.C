@@ -108,7 +108,7 @@ int main(int argc, char*argv[]){
 
 	ntp_Lambda_Calculator *myCalculator = new ntp_Lambda_Calculator();
 	ntp_Lambda_Histogram *mySE_Histogram = new ntp_Lambda_Histogram(mySameEventReader,myCalculator,SE_OutPutFile,"SE");
-	ntp_Lambda_Histogram *myME_Histogram = new ntp_Lambda_Histogram(mySameEventReader,myCalculator,ME_OutPutFile,"SE");
+	ntp_Lambda_Histogram *myME_Histogram = new ntp_Lambda_Histogram(mySameEventReader,myCalculator,ME_OutPutFile,"ME");
 	mySE_Histogram->InitHitogram();
 	myME_Histogram->InitHitogram();
 
