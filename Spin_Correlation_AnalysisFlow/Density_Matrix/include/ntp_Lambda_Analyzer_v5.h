@@ -449,7 +449,7 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		FindCounterparts(&Lambda1_counterpart,&proton1_counterpart,&pion1_counterpart,Lambda1.Rapidity(), id_Lambda1,i_event, i_file, massWindow["XLow"], massWindow["XHigh"]);
 		
 		//std::cout<<"test5"<<std::endl;
-		bool IfReplaceBoth=true;
+		bool IfReplaceBoth=false;
 
 		if(IfReplaceBoth){
 			//-----------replacing both lambda at the same time-----------------------------
