@@ -95,7 +95,7 @@ public :
 
 
 	ntp_Lambda_Histogram();
-	ntp_Lambda_Histogram(ntp_Lambda_Reader *reader,ntp_Lambda_Calculator *calculator,std::string outPutFile);
+	ntp_Lambda_Histogram(ntp_Lambda_Reader *reader,ntp_Lambda_Calculator *calculator,std::string outPutFile,std::string label);
 	void InitHitogram();
 	void Fill_QAplots(std::vector<int> GoodLambdaFlag);
 	void Fill_PairPlots(TLorentzVector *v1, TLorentzVector*v2,int type_bin , int track_bin ,int range_bin,double weight=1.0);
@@ -122,15 +122,15 @@ void ntp_Lambda_Histogram::InitHitogram(){
 	h1D_p1_Eta     = new TH1D(Form("h1D_p1_Eta_%s",unique_label.c_str()),Form("h1D_p1_Eta_%s",unique_label.c_str()),100,-3,3); 
 	h1D_p1_Phi     = new TH1D(Form("h1D_p1_Phi_%s",unique_label.c_str()),Form("h1D_p1_Phi_%s",unique_label.c_str()),100,-2*TMath::Pi(),2*TMath::Pi() ); 
 
-	h1D_p2_Pt      = new TH1D(Form("h1D_p2_Pt_%s",unique_label.c_str()),Form("h1D_p2_Pt_%s_%s_%s",unique_label.c_str()),100,0,10);
-	h1D_p2_Eta     = new TH1D(Form("h1D_p2_Eta_%s",unique_label.c_str()),Form("h1D_p2_Eta_%s_%s_%s",unique_label.c_str()),100,-3,3);
-	h1D_p2_Phi     = new TH1D(Form("h1D_p2_Phi_%s",unique_label.c_str()),Form("h1D_p2_Phi_%s_%s_%s",unique_label.c_str()),100,-2*TMath::Pi(),2*TMath::Pi() ); 
+	h1D_p2_Pt      = new TH1D(Form("h1D_p2_Pt_%s",unique_label.c_str()),Form("h1D_p2_Pt_%s",unique_label.c_str()),100,0,10);
+	h1D_p2_Eta     = new TH1D(Form("h1D_p2_Eta_%s",unique_label.c_str()),Form("h1D_p2_Eta_%s",unique_label.c_str()),100,-3,3);
+	h1D_p2_Phi     = new TH1D(Form("h1D_p2_Phi_%s",unique_label.c_str()),Form("h1D_p2_Phi_%s",unique_label.c_str()),100,-2*TMath::Pi(),2*TMath::Pi() ); 
 	
-	h1D_pair_Pt    = new TH1D(Form("h1D_pair_Pt_%s",unique_label.c_str()),Form("h1D_pair_Pt_%s_%s",unique_label.c_str()),100,0,10);
-	h1D_pair_Eta   = new TH1D(Form("h1D_pair_Eta_%s",unique_label.c_str()),Form("h1D_pair_Eta_%s_%s",unique_label.c_str()),100,-3,3);
-	h1D_pair_Phi   = new TH1D(Form("h1D_pair_Phi_%s",unique_label.c_str()),Form("h1D_pair_Phi_%s_%s",unique_label.c_str()),100,-2*TMath::Pi(),2*TMath::Pi());
-	h1D_pair_Mass  = new TH1D(Form("h1D_pair_Mass_%s",unique_label.c_str()),Form("h1D_pair_Mass_%s_%s",unique_label.c_str()),120,1.07,1.20);
-	h1D_pair_charge= new TH1D(Form("h1D_pair_charge_%s",unique_label.c_str()),Form("h1D_pair_charge_%s_%s",unique_label.c_str()),5,-2.5,2.5);
+	h1D_pair_Pt    = new TH1D(Form("h1D_pair_Pt_%s",unique_label.c_str()),Form("h1D_pair_Pt_%s",unique_label.c_str()),100,0,10);
+	h1D_pair_Eta   = new TH1D(Form("h1D_pair_Eta_%s",unique_label.c_str()),Form("h1D_pair_Eta_%s",unique_label.c_str()),100,-3,3);
+	h1D_pair_Phi   = new TH1D(Form("h1D_pair_Phi_%s",unique_label.c_str()),Form("h1D_pair_Phi_%s",unique_label.c_str()),100,-2*TMath::Pi(),2*TMath::Pi());
+	h1D_pair_Mass  = new TH1D(Form("h1D_pair_Mass_%s",unique_label.c_str()),Form("h1D_pair_Mass_%s",unique_label.c_str()),120,1.07,1.20);
+	h1D_pair_charge= new TH1D(Form("h1D_pair_charge_%s",unique_label.c_str()),Form("h1D_pair_charge_%s",unique_label.c_str()),5,-2.5,2.5);
 
 	h1D_p1_dca     = new TH1D(Form("h1D_p1_dca_%s",unique_label.c_str()),Form("h1D_p1_dca_%s",unique_label.c_str()),100,-1,1);
 	h1D_p2_dca     = new TH1D(Form("h1D_p2_dca_%s",unique_label.c_str()),Form("h1D_p2_dca_%s",unique_label.c_str()),100,-1,1);
@@ -143,7 +143,7 @@ void ntp_Lambda_Histogram::InitHitogram(){
 
 
 	for(int i_type = 0 ; i_type < 3 ;i_type++){
-		h2D_PairMass_deltaR[i_type]   = new TH2D(Form("h2D_PairMass_deltaR_%d_%s",i_type,unique_label.c_str()),Form("h2D_PairMass_deltaR_%d_%s",i_type,,unique_label.c_str()),400,2,6,100,0,4);
+		h2D_PairMass_deltaR[i_type]   = new TH2D(Form("h2D_PairMass_deltaR_%d_%s",i_type,unique_label.c_str()),Form("h2D_PairMass_deltaR_%d_%s",i_type,unique_label.c_str()),400,2,6,100,0,4);
 
 		for(int i_trk = 0 ; i_trk < NTrks_Bin;i_trk++){
 

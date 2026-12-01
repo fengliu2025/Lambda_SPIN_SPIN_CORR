@@ -58,7 +58,7 @@ public:
 
 	ntp_Lambda_LambdaSelecter();
 	~ntp_Lambda_LambdaSelecter();
-	Find_PtBin(double Pt);
+	int Find_PtBin(double Pt);
 	bool InitPairMassWindow(std::string InFile);
 
 	bool IsGoodDauDCA(double proton_DCA, double pion_DCA);
@@ -239,8 +239,8 @@ bool ntp_Lambda_LambdaSelecter::IsGoodLambdaCounterpart(double Pt1, double Pt2, 
 }
 
 std::map<std::string,double> ntp_Lambda_LambdaSelecter::ReturnPairMassWindow(double L1pt,double L2pt, int type_bin,int range_bin){
-	int pt1_bin = Find_PtBin(L1Pt);
-	int pt2_bin = Find_PtBin(L2Pt);
+	int pt1_bin = Find_PtBin(L1pt);
+	int pt2_bin = Find_PtBin(L2pt);
 
 	std::map<std::string,double> PairMassWindow;
 

@@ -78,7 +78,7 @@ ntp_Lambda_Analyzer::ntp_Lambda_Analyzer(){
 }
 
 ntp_Lambda_Analyzer::ntp_Lambda_Analyzer(ntp_Lambda_Reader *reader1, ntp_Lambda_Reader *reader2, ntp_Lambda_Calculator *calculator, ntp_Lambda_Histogram *SE_hisogram,ntp_Lambda_Histogram *ME_hisogram,ntp_Lambda_MixTreeReader *mixtreeReader, ntp_Lambda_EventSelecter *eventSelecter, ntp_Lambda_LambdaSelecter *lambdaSelecter )
-: SameEvent_Reader(reader1),MixEvent_Reader(reader2),Calculator(calculator),SE_Histogramer(hisogram),ME_Histogramer(ME_hisogram) , MixTreeReader(mixtreeReader), EventSelecter(eventSelecter), LambdaSelecter(lambdaSelecter)
+: SameEvent_Reader(reader1),MixEvent_Reader(reader2),Calculator(calculator),SE_Histogramer(SE_hisogram),ME_Histogramer(ME_hisogram) , MixTreeReader(mixtreeReader), EventSelecter(eventSelecter), LambdaSelecter(lambdaSelecter)
 {
 
 }
@@ -290,7 +290,6 @@ std::vector<int> ntp_Lambda_Analyzer::NTrks_Type_Classifier(TLorentzVector *v1, 
 		
 		for(int i_trk = 0 ; i_trk < SameEvent_Reader->track_Number; i_trk++ ){
 		 	if( TMath::Abs(SameEvent_Reader->track_dca[i_trk]) < 0.5  ) NTrks_InWindow ++;
-		 	if( TMath::Abs(SameEvent_Reader->track_nSigmaKaon[i_trk]  ) < 2.0 && TMath::Abs(SameEvent_Reader->track_dca[i_trk]) < 1.0  ) NKaonTrks ++;
 		}
 		
 		std::vector<int> NTrksBinFlag; NTrksBinFlag.clear();
@@ -587,7 +586,7 @@ void ntp_Lambda_Analyzer::Analysis(){
 					//if(SameEvent_Reader->pair_charge[i_lambda] ==0 && SameEvent_Reader->pair_charge[j_lambda] ==0 ) continue; // US-US is skipped 
 					//if(SameEvent_Reader->pair_charge[i_lambda] !=0 && SameEvent_Reader->pair_charge[j_lambda] !=0 ) continue; // LS-LS is skipped
 					if(SameEvent_Reader->pair_charge[i_lambda] !=0 || SameEvent_Reader->pair_charge[j_lambda] !=0 ) continue; // US-US enters analysis
-					Analyze_MEPair(i_lambda,j_lambda,i_event,i_file);
+					Analyze_Pair(i_lambda,j_lambda,i_event,i_file);
 				}
 			}
 

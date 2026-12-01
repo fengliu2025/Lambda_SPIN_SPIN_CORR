@@ -120,7 +120,7 @@ int main(int argc, char*argv[]){
 	//myEventSelecter->AllowedTriggerId.push_back(910804);
 
 	ntp_Lambda_LambdaSelecter *myLambdaSelecter = new ntp_Lambda_LambdaSelecter();
-	myLambdaSelecter->InitPairMassWindow();
+	myLambdaSelecter->InitPairMassWindow("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/");
 
  	
 
