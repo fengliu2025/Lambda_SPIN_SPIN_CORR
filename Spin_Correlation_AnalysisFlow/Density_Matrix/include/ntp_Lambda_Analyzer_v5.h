@@ -400,7 +400,7 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		}
 
 		Pair_Type = TMath::Abs(Pair_Type)-1;
-		std::cout<<"test1"<<std::endl;
+		
 		//---------------------------Create Same-Event Pairs-------------------------------
 		TLorentzVector Lambda1; Lambda1.SetPtEtaPhiM( SameEvent_Reader->pair_pt[id_Lambda1], SameEvent_Reader->pair_eta[id_Lambda1], SameEvent_Reader->pair_phi[id_Lambda1], SameEvent_Reader->pair_mass[id_Lambda1]  );
 		TLorentzVector proton1; proton1.SetPtEtaPhiM( SameEvent_Reader->p1_pt[id_Lambda1]  , SameEvent_Reader->p1_eta[id_Lambda1]  , SameEvent_Reader->p1_phi[id_Lambda1]  , MASS_PROTON                              );
@@ -413,13 +413,13 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		std::vector<int> Range_Type  = Range_Type_Classifier(&Lambda1,&Lambda2);
 		std::vector<int> NTrks_Type  = NTrks_Type_Classifier(&Lambda1,&Lambda2);
 
-		std::cout<<"test2"<<std::endl;
+		//std::cout<<"test2"<<std::endl;
 		//select the pair mass here 
 		std::map<std::string,double> massWindow = LambdaSelecter->ReturnPairMassWindow(SameEvent_Reader->pair_pt[id_Lambda1],SameEvent_Reader->pair_pt[id_Lambda2],Pair_Type,Range_Type[0]);
 		if(Lambda1.M() < massWindow["XLow"] || Lambda1.M() > massWindow["XHigh"] ) return 0;
 		if(Lambda2.M() < massWindow["YLow"] || Lambda2.M() > massWindow["YHigh"] ) return 0;
 
-		std::cout<<"test3"<<std::endl;
+		//std::cout<<"test3"<<std::endl;
 
 		Calculator->Reset(&Lambda1,&proton1,&pion1,&Lambda2,&proton2,&pion2);
 		Calculator->Calculation();
@@ -434,7 +434,7 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 			}
 		}
 
-		std::cout<<"test4"<<std::endl;
+		//std::cout<<"test4"<<std::endl;
 		//----------------------------Create Mixed-Event Pairs-------------------------------
 		std::vector<TLorentzVector> Lambda1_counterpart;
 		std::vector<TLorentzVector> proton1_counterpart;
@@ -447,7 +447,7 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		FindCounterparts(&Lambda2_counterpart,&proton2_counterpart,&pion2_counterpart,Lambda2.Rapidity(), id_Lambda2,i_event, i_file, massWindow["YLow"], massWindow["YHigh"]);
 		FindCounterparts(&Lambda1_counterpart,&proton1_counterpart,&pion1_counterpart,Lambda1.Rapidity(), id_Lambda1,i_event, i_file, massWindow["XLow"], massWindow["XHigh"]);
 		
-		std::cout<<"test5"<<std::endl;
+		//std::cout<<"test5"<<std::endl;
 		bool IfReplaceBoth=true;
 
 		if(IfReplaceBoth){
@@ -503,7 +503,7 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		
 
 		
-		std::cout<<"test7"<<std::endl;
+		//std::cout<<"test7"<<std::endl;
 		
 		return 1;
 

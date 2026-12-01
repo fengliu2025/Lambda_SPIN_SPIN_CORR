@@ -249,10 +249,9 @@ std::map<std::string,double> ntp_Lambda_LambdaSelecter::ReturnPairMassWindow(dou
 
 	PairMassWindow["YLow"] = MassWindow_YLow[type_bin][pt1_bin][pt2_bin][range_bin] ;
 	PairMassWindow["YHigh"] = MassWindow_YHigh[type_bin][pt1_bin][pt2_bin][range_bin] ;
+	return PairMassWindow;
 
 }
-
-
 
 
 
