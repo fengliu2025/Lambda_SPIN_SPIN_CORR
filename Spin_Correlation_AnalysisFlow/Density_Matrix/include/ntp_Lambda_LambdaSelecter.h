@@ -170,9 +170,9 @@ ntp_Lambda_LambdaSelecter::ntp_Lambda_LambdaSelecter()
 	pion_DCAMin = 0.3; //0.3 //cm;
 
 
-	PtDiffMax = 0.08;
-	RapidityDiffMax = 0.08;
-	PhiDiffMax = 0.08;
+	PtDiffMax = 0.07;
+	RapidityDiffMax = 0.07;
+	PhiDiffMax = 0.07;
 
 
 }
