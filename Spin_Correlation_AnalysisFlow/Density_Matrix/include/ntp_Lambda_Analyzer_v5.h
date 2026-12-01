@@ -412,7 +412,7 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		//---------------------------Range Type Classification-------------------------------
 		std::vector<int> Range_Type  = Range_Type_Classifier(&Lambda1,&Lambda2);
 		std::vector<int> NTrks_Type  = NTrks_Type_Classifier(&Lambda1,&Lambda2);
-		if(Range_Type.size==0 ||NTrks_Type.size()==0 ) continue;
+		if(Range_Type.size()==0 ||NTrks_Type.size()==0 ) return 0;
 		//std::cout<<"test2"<<std::endl;
 		//select the pair mass here 
 
