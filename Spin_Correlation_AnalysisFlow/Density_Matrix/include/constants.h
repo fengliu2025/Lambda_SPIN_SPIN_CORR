@@ -32,6 +32,11 @@ const int NTrks_High[NTrks_Bin] = {8  ,13 ,100,100};
 //const int NTrks_High[NTrks_Bin] = {6  ,11  ,100};
 
 
+const int Pt_Bin = 2; 
+const double Pt_Low[Pt_Bin]  = {0.5, 1.5};
+const double Pt_High[Pt_Bin] = {1.5, 5.0};
+
+
 
 const int Range_Bin = 5; 
 const double Range_Low[Range_Bin]  = {0.  , 0.5 , 1.0, 1.5 , 2.0};
