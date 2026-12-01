@@ -155,17 +155,17 @@ void ntp_Lambda_Histogram::InitHitogram(){
 				h2D_L1Eta_L2Eta[i_ran][i_trk][i_type]   = new TH2D(Form("h2D_L1Eta_L2Eta_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h2D_L1Eta_L2Eta_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-3,3,100,-3,3);
 
 	
-				h1D_B_a_1[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_a_1_%d_%d_%d_%s_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_a_1_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_B_a_2[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_a_2_%d_%d_%d_%s_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_a_2_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_B_a_3[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_a_3_%d_%d_%d_%s_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_a_3_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
+				h1D_B_a_1[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_a_1_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_a_1_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
+				h1D_B_a_2[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_a_2_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_a_2_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
+				h1D_B_a_3[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_a_3_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_a_3_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
 
-				h1D_B_b_1[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_b_1_%d_%d_%d_%s_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_b_1_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_B_b_2[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_b_2_%d_%d_%d_%s_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_b_2_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_B_b_3[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_b_3_%d_%d_%d_%s_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_b_3_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
+				h1D_B_b_1[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_b_1_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_b_1_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
+				h1D_B_b_2[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_b_2_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_b_2_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
+				h1D_B_b_3[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_b_3_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_b_3_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
 
-				h1D_C_11[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_11_%d_%d_%d_%s_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_11_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_C_12[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_12_%d_%d_%d_%s_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_12_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_C_13[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_13_%d_%d_%d_%s_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_13_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
+				h1D_C_11[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_11_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_11_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
+				h1D_C_12[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_12_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_12_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
+				h1D_C_13[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_13_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_13_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
 
 				h1D_C_21[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_21_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_21_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
 				h1D_C_22[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_22_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_22_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
@@ -245,7 +245,7 @@ void ntp_Lambda_Histogram::Fill_QAplots(std::vector<int> GoodLambdaFlag){
 
 
 
-void ntp_Lambda_Histogram::Fill_PairPlots(TLorentzVector *v1, TLorentzVector *v2,int type_bin,int track_bin,int range_bin,double weight =1.0){
+void ntp_Lambda_Histogram::Fill_PairPlots(TLorentzVector *v1, TLorentzVector *v2,int type_bin,int track_bin,int range_bin,double weight){
 	h2D_L1Mass_L2Mass[range_bin][track_bin][type_bin]->Fill(v1->M(),v2->M(),weight);          
 	h2D_L1Pt_L2Pt[range_bin][track_bin][type_bin]->Fill(v1->Pt(),v2->Pt(),weight);					
 	h2D_L1Phi_L2Phi[range_bin][track_bin][type_bin]->Fill(v1->Phi(),v2->Phi(),weight);		
@@ -272,7 +272,7 @@ void ntp_Lambda_Histogram::Fill_PairPlots(TLorentzVector *v1, TLorentzVector *v2
 
 
 
-void ntp_Lambda_Histogram::Fill_DensityMatrix(int type_bin , int track_bin,int range_bin,double weight = 1.){
+void ntp_Lambda_Histogram::Fill_DensityMatrix(int type_bin , int track_bin,int range_bin,double weight ){
 	h1D_B_a_1[range_bin][track_bin][type_bin]->Fill( Calculator->B_a_1 ,weight);      
 	h1D_B_a_2[range_bin][track_bin][type_bin]->Fill( Calculator->B_a_2 ,weight);		
 	h1D_B_a_3[range_bin][track_bin][type_bin]->Fill( Calculator->B_a_3 ,weight);		

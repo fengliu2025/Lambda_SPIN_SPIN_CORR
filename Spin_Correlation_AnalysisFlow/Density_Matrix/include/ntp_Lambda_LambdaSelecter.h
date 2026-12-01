@@ -72,7 +72,7 @@ public:
 
 };
 
-int ntp_LambdaSelecter::Find_PtBin(double Pt){
+int ntp_Lambda_LambdaSelecter::Find_PtBin(double Pt){
 	int pt_bin =-1;
 	for(int i=0;i<Pt_Bin;i++){
 		if(Pt > Pt_Low[i] && Pt < Pt_High[i]) pt_bin = i;
