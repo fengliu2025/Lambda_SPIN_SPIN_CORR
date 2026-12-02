@@ -17,18 +17,37 @@ int main(int argc, char*argv[]){
 	int file_Index = std::stoi(argv[1]);
 
 
-
+	bool ifAnalyzeUSUS = true;
+	bool ifReplaceBoth = false;
 
 
 	std::vector<std::string> FileList;
 	std::vector<std::string> FileName;
 	
-	std::ifstream filelist("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree/filelist.txt");
+
+
+	std::string filelist_directory ;
+	std::string directory; 
+	std::string MixTreeDir;
+
+	if(ifAnalyzeUSUS){
+		filelist_directory = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree/filelist.txt";
+		directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree/";
+		MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree_MixTree/";
+	}
+	else {
+		filelist_directory = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/LSTree/filelist.txt";
+		directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/LSTree/";
+		MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/LSTree_MixTree/";
+	}
+	
+
+
+	std::ifstream filelist(filelist_directory);
 	if (!filelist.is_open()) {
 		std::cerr <<"can't open the file" <<std::endl;
 	}
 
-	std::string directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree/";
 	std::string line;
 	
 	while (std::getline(filelist,line)){
@@ -40,47 +59,40 @@ int main(int argc, char*argv[]){
 
 	std::vector<std::string> s1_tmp; 
 	std::vector<std::string> s2_tmp; 
-	/*
-	std::vector<int> MixIndex;
-	int MidIndex = file_Index;
-	if(MidIndex < 2) MidIndex = 2; 
-	if(MidIndex > (FileList.size() -3) ) MidIndex = FileList.size() -3; 
-	for(int i=-2 ; i < 3;i ++){
-		s1_tmp.push_back(FileList[MidIndex+i]);
+	
+	if(ifAnalyzeUSUS){
+		s1_tmp.push_back(FileList[file_Index]);
 	}
-	*/
-
-	s1_tmp.push_back(FileList[file_Index]);
+	else{
+		std::vector<int> MixIndex;
+		int MidIndex = file_Index;
+		if(MidIndex < 2) MidIndex = 2; 
+		if(MidIndex > (FileList.size() -3) ) MidIndex = FileList.size() -3; 
+		for(int i=-2 ; i < 3;i ++){
+			s1_tmp.push_back(FileList[MidIndex+i]);
+		}
+	}
+	
 	
 
-	std::string MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree_MixTree/";
+	
 	std::string s1 = FileName[file_Index];
-
-	
-
-	
-	
-	std::string s2 = FileName[file_Index];
-	std::size_t pos = s1.rfind(".root");
-
-
-	if (pos != std::string::npos) {
-    	s1.erase(pos);
-	}
-
-	
-	s2_tmp.push_back(MixTreeDir+s1+"/"+s2);
-	
-	/*
 	std::size_t pos = s1.rfind(".root");
 	if (pos != std::string::npos) {
-    	s1.erase(pos);
+    		s1.erase(pos);
 	}
-	for(int i=-2 ; i < 3;i ++){
-		std::string s2 = FileName[MidIndex+i];
+
+	if(ifAnalyzeUSUS){
+		std::string s2 = FileName[file_Index];
 		s2_tmp.push_back(MixTreeDir+s1+"/"+s2);
 	}
-	*/
+
+	else {
+		for(int i=-2 ; i < 3;i ++){
+			std::string s2 = FileName[MidIndex+i];
+			s2_tmp.push_back(MixTreeDir+s1+"/"+s2);
+		}
+	}
 
 
 
@@ -126,7 +138,8 @@ int main(int argc, char*argv[]){
 
 	
 	ntp_Lambda_Analyzer *myAnalyzer = new ntp_Lambda_Analyzer(mySameEventReader,myMixEventReader,myCalculator,mySE_Histogram,myME_Histogram,myMixTreeReader,myEventSelecter,myLambdaSelecter);
-	
+	myAnalyzer->IfAnalyzeUSUS = ifAnalyzeUSUS;
+	myAnalyzer->ifReplaceBoth = ifReplaceBoth;
 	myAnalyzer->Analysis();
 
 	mySE_Histogram->WriteAll();

@@ -57,6 +57,9 @@ public:
 	std::vector<std::vector<float>> p2_phi;
 
 
+	bool IfAnalyzeUSUS = true;
+	bool IfReplaceBoth = false;
+
 	ntp_Lambda_Analyzer();
 	ntp_Lambda_Analyzer(ntp_Lambda_Reader *reader1, ntp_Lambda_Reader *reader2, ntp_Lambda_Calculator *calculator, ntp_Lambda_Histogram *SE_hisogram,ntp_Lambda_Histogram *ME_hisogram ,ntp_Lambda_MixTreeReader *mixtreeReader, ntp_Lambda_EventSelecter *eventSelecter, ntp_Lambda_LambdaSelecter *lambdaSelecter  );
 	~ntp_Lambda_Analyzer();
@@ -449,7 +452,6 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		FindCounterparts(&Lambda1_counterpart,&proton1_counterpart,&pion1_counterpart,Lambda1.Rapidity(), id_Lambda1,i_event, i_file, massWindow["XLow"], massWindow["XHigh"]);
 		
 		//std::cout<<"test5"<<std::endl;
-		bool IfReplaceBoth=false;
 
 		if(IfReplaceBoth){
 			//-----------replacing both lambda at the same time-----------------------------
@@ -583,9 +585,14 @@ void ntp_Lambda_Analyzer::Analysis(){
 				if( GoodLambdaFlag[i_lambda] == 0) continue;
 				for(int j_lambda=i_lambda+1;j_lambda < SameEvent_Reader->NLambda;j_lambda++){
 					if( GoodLambdaFlag[j_lambda] == 0 ) continue;
-					//if(SameEvent_Reader->pair_charge[i_lambda] ==0 && SameEvent_Reader->pair_charge[j_lambda] ==0 ) continue; // US-US is skipped 
-					//if(SameEvent_Reader->pair_charge[i_lambda] !=0 && SameEvent_Reader->pair_charge[j_lambda] !=0 ) continue; // LS-LS is skipped
-					if(SameEvent_Reader->pair_charge[i_lambda] !=0 || SameEvent_Reader->pair_charge[j_lambda] !=0 ) continue; // US-US enters analysis
+					
+					if(IfAnalyzeUSUS) {
+						if(SameEvent_Reader->pair_charge[i_lambda] !=0 || SameEvent_Reader->pair_charge[j_lambda] !=0 ) continue; // US-US enters analysis
+					}
+					else {
+						if(SameEvent_Reader->pair_charge[i_lambda] ==0 && SameEvent_Reader->pair_charge[j_lambda] ==0 ) continue; // US-US is skipped 
+						if(SameEvent_Reader->pair_charge[i_lambda] !=0 && SameEvent_Reader->pair_charge[j_lambda] !=0 ) continue; // LS-LS is skipped
+					}
 					Analyze_Pair(i_lambda,j_lambda,i_event,i_file);
 				}
 			}
