@@ -60,14 +60,14 @@ int main(int argc, char*argv[]){
 	std::vector<std::string> s1_tmp; 
 	std::vector<std::string> s2_tmp; 
 	
+	int MidIndex = file_Index;
+	if(MidIndex < 2) MidIndex = 2; 
+	if(MidIndex > (FileList.size() -3) ) MidIndex = FileList.size() -3; 
+
 	if(ifAnalyzeUSUS){
 		s1_tmp.push_back(FileList[file_Index]);
 	}
 	else{
-		std::vector<int> MixIndex;
-		int MidIndex = file_Index;
-		if(MidIndex < 2) MidIndex = 2; 
-		if(MidIndex > (FileList.size() -3) ) MidIndex = FileList.size() -3; 
 		for(int i=-2 ; i < 3;i ++){
 			s1_tmp.push_back(FileList[MidIndex+i]);
 		}
@@ -139,7 +139,7 @@ int main(int argc, char*argv[]){
 	
 	ntp_Lambda_Analyzer *myAnalyzer = new ntp_Lambda_Analyzer(mySameEventReader,myMixEventReader,myCalculator,mySE_Histogram,myME_Histogram,myMixTreeReader,myEventSelecter,myLambdaSelecter);
 	myAnalyzer->IfAnalyzeUSUS = ifAnalyzeUSUS;
-	myAnalyzer->ifReplaceBoth = ifReplaceBoth;
+	myAnalyzer->IfReplaceBoth = ifReplaceBoth;
 	myAnalyzer->Analysis();
 
 	mySE_Histogram->WriteAll();
