@@ -48,7 +48,7 @@ void BkgSub(){
 					for(int i5=0; i5<2; i5++){
 						for(int i6=0; i6 < Range_Bin; i6++){
 							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6] = (TH2D*)fin->Get(Form("h2D_L1L2Mass2D_%d_%d_%d_%d_%d_%d",i1,i2,i3,i4,i5,i6));
-							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6]->Rebin2D(2,2);
+							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6]->Rebin2D(4,4);
 							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6]->GetXaxis()->SetRangeUser(1.10,1.20);
 							h2D_L1L2Mass2D[i1][i2][i3][i4][i5][i6]->GetYaxis()->SetRangeUser(1.10,1.20);
 							
