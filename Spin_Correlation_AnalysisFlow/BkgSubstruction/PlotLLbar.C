@@ -310,7 +310,7 @@ void DrawPanel(TVirtualPad* pad, int plot, const PanelPoints& points,
 } // namespace
 
 // ptEdges is a comma-separated list of pT bin edges in GeV/c.
-void PlotLLbar(const char* filename = "LLbar.txt", const char* ptEdges = "0.5,1.5,5.0")
+void PlotLLbar(const char* filename = "./Default_ReplaceOne_0p1_MB_2024/LLbar_Default.txt", const char* ptEdges = "0.5,1.5,5.0")
 {
     try {
         const auto tables = ReadTables(filename);
