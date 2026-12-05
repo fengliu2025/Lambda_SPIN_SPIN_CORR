@@ -13,7 +13,9 @@ void BkgSub(){
 
 
 
-	TFile *fin=TFile::Open("./Default_ReplaceOne_0p1_MB_2024/2DMassHM_Default.root");
+	//TFile *fin=TFile::Open("./Default_ReplaceOne_0p1_MB_2024/2DMassHM_Default.root");
+	TFile *fin=TFile::Open("./Default_ReplaceOne_0p1_MB_2024/2DMassHM_TopoVaried.root");
+
 	TH2D *h2D_L1L2Mass2D[3][Pt_Bin][Pt_Bin][2][2][Range_Bin];
 
 	double Fit_XMean[3][Pt_Bin][Pt_Bin][Range_Bin];
@@ -133,7 +135,8 @@ void BkgSub(){
 	}
 
 	//output in a .txt file
-	std::string filename = "./Default_ReplaceOne_0p1_MB_2024/LLbar_Default.txt";
+	//std::string filename = "./Default_ReplaceOne_0p1_MB_2024/LLbar_Default.txt";
+	std::string filename = "./Default_ReplaceOne_0p1_MB_2024/LLbar_TopoVaried.txt";
 	std::ofstream out(filename);
     if (!out) {
     	std::cout<<"Can not open the .txt file"<<std::endl;
