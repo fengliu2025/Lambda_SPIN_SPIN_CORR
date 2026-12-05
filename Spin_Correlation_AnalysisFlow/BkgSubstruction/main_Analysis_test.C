@@ -14,14 +14,16 @@ int main(int argc, char*argv[]){
 	std::vector<std::string> FileList;
 	std::vector<std::string> FileName;
 
-	std::ifstream filelist("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_July27_v1/MiddleTree/filelist.txt");
+	//std::ifstream filelist("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_July27_v1/MiddleTree/filelist.txt");
+	std::ifstream filelist("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree/filelist.txt");
+	
 	
 
 	if (!filelist.is_open()) {
 		std::cerr <<"can't open the file" <<std::endl;
 	}
-	std::string directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_July27_v1/MiddleTree/";
-
+	//std::string directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_July27_v1/MiddleTree/";
+	std::string directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree/";
 
 
 	std::string line;
@@ -49,7 +51,8 @@ int main(int argc, char*argv[]){
 
 	ntp_Lambda_Reader *mySameEventReader = new ntp_Lambda_Reader(InputFile_SameEvent);
 	
-	std::string OutPutFile = "2DMassHM.root"; 
+	//std::string OutPutFile = "./Default_ReplaceOne_0p1_MB_2024/2DMassHM_TopoVaried.root"; 
+	std::string OutPutFile = "./Default_ReplaceOne_0p1_MB_2024/2DMassHM_Default.root"; 
 	ntp_Lambda_Histogram *myHistogram = new ntp_Lambda_Histogram(mySameEventReader,OutPutFile);
 	myHistogram->InitHitogram();
 

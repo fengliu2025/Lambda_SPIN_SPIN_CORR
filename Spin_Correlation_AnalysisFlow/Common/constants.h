@@ -2,17 +2,36 @@
 #define constants_h
 
 
-//cut on the track 
-const float Track_Pt_LowCut = 0.15;
-const float Track_Eta_Cut   = 1.5;
 
 
-//cut on the lambda 
-const float Lambda_Rapidity_Cut = 1.0;
-const float Lambda_Pt_lowCut    = 0.5; //GeV/c
-const float Lambda_Pt_highCut   = 5.0; //GeV/c
-const float Lambda_mass_lowCut  = 1.105;//1.1130060;//1.112250;//1.1135;//GeV/c^2
-const float Lambda_mass_highCut = 1.13;//1.1183980;//1.119833;//1.1180;//GeV/c^2
+
+
+
+
+const double TRACK_PtMin  = 0.15;   //GeV/c
+const double TRACK_PtMax  = 10000.; //GeV/c
+const double TRACK_EtaMax = 1.5;  //1.5;
+const double LAMBDA_PtMin = 0.5;  //GeV/c
+const double LAMBDA_PtMax = 5.0;  //GeV/c
+const double LAMBDA_RapidityMax =1.0; //1.5;
+const double LAMBDA_MassMin = 1.09;//Lambda_mass_lowCut;//1.110;//1.10;  //GeV/c62
+const double LAMBDA_MassMax = 1.14;//Lambda_mass_highCut;//1.122;//1.13;  //GeV/c^2
+const double LAMBDA_CosThetaMin = 0.996;
+const double LAMBDA_CosThetaMax = 100.;
+const double LAMBDA_DecayLMin = 2. ; //cm
+const double LAMBDA_DecayLMax = 25.; //cm
+const double LAMBDA_DauDCAMin = -1.; //cm
+const double LAMBDA_DauDCAMax = 1.0; //cm
+const double LAMBDA_DCAMin = -1;  //cm
+const double LAMBDA_DCAMax = 1.0; //cm 
+
+const double PROTON_DCAMin= 0.1; //cm;
+const double PION_DCAMin = 0.3; //cm;
+
+
+const double MIX_PtDiffMax = 0.1;
+const double MIX_RapidityDiffMax = 0.1;
+const double MIX_PhiDiffMax = 0.1;
 
 
 

@@ -66,30 +66,30 @@ public:
 ntp_Lambda_LambdaSelecter::ntp_Lambda_LambdaSelecter()
 {
 
-	trackPtMin  = 0.15;   //GeV/c
-	trackPtMax  = 10000.; //GeV/c
-	trackEtaMax = 1.5;  //1.5;
-	LambdaPtMin = 0.5;  //GeV/c
-	LambdaPtMax = 5.0;  //GeV/c
-	LambdaRapidityMax =1.0; //1.5;
-	LambdaMassMin = 1.09;//Lambda_mass_lowCut;//1.110;//1.10;  //GeV/c62
-	LambdaMassMax = 1.14;//Lambda_mass_highCut;//1.122;//1.13;  //GeV/c^2
-	LambdaCosThetaMin = 0.996;
-	LambdaCosThetaMax = 100.;
-	LambdaDecayLMin = 2. ; //cm
-	LambdaDecayLMax = 25.; //cm
-	LambdaDauDCAMin = -1.; //cm
-	LambdaDauDCAMax = 1.0; //cm
-	LambdaDCAMin = -1;  //cm
-	LambdaDCAMax = 1.0; //cm 
+	trackPtMin  = TRACK_PtMin;
+	trackPtMax  = TRACK_PtMax;
+	trackEtaMax = TRACK_EtaMax;
+	LambdaPtMin = LAMBDA_PtMin;
+	LambdaPtMax = LAMBDA_PtMax;
+	LambdaRapidityMax =LAMBDA_RapidityMax;
+	LambdaMassMin = LAMBDA_MassMin;//Lambda_mass_lowCut;//1.110;//1.10;  //GeV/c62
+	LambdaMassMax = LAMBDA_MassMax;//Lambda_mass_highCut;//1.122;//1.13;  //GeV/c^2
+	LambdaCosThetaMin = LAMBDA_CosThetaMin;
+	LambdaCosThetaMax = LAMBDA_CosThetaMax;
+	LambdaDecayLMin = LAMBDA_DecayLMin ; 
+	LambdaDecayLMax = LAMBDA_DecayLMax; 
+	LambdaDauDCAMin = LAMBDA_DauDCAMin; 
+	LambdaDauDCAMax = LAMBDA_DauDCAMax; 
+	LambdaDCAMin = LAMBDA_DCAMin;  
+	LambdaDCAMax = LAMBDA_DCAMax; 
 
-	proton_DCAMin= 0.1; //cm;
-	pion_DCAMin = 0.3; //cm;
+	proton_DCAMin=  PROTON_DCAMin; 
+	pion_DCAMin = PION_DCAMin ; 
 
 
-	PtDiffMax = 0.1;
-	RapidityDiffMax = 0.1;
-	PhiDiffMax = 0.1;
+	PtDiffMax = MIX_PtDiffMax;
+	RapidityDiffMax = MIX_RapidityDiffMax;
+	PhiDiffMax = MIX_PhiDiffMax;
 
 
 }
