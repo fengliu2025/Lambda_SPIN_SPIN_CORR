@@ -16,12 +16,12 @@ const double LAMBDA_PtMax = 5.0;  //GeV/c
 const double LAMBDA_RapidityMax =1.0; //1.5;
 const double LAMBDA_MassMin = 1.09;//Lambda_mass_lowCut;//1.110;//1.10;  //GeV/c62
 const double LAMBDA_MassMax = 1.14;//Lambda_mass_highCut;//1.122;//1.13;  //GeV/c^2
-const double LAMBDA_CosThetaMin = 0.996;
+const double LAMBDA_CosThetaMin = 0.997;
 const double LAMBDA_CosThetaMax = 100.;
-const double LAMBDA_DecayLMin = 2. ; //cm
+const double LAMBDA_DecayLMin = 3. ; //cm
 const double LAMBDA_DecayLMax = 25.; //cm
 const double LAMBDA_DauDCAMin = -1.; //cm
-const double LAMBDA_DauDCAMax = 1.0; //cm
+const double LAMBDA_DauDCAMax = 0.9; //cm
 const double LAMBDA_DCAMin = -1;  //cm
 const double LAMBDA_DCAMax = 1.0; //cm 
 
