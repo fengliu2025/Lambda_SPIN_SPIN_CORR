@@ -51,8 +51,8 @@ int main(int argc, char*argv[]){
 
 	ntp_Lambda_Reader *mySameEventReader = new ntp_Lambda_Reader(InputFile_SameEvent);
 	
-	//std::string OutPutFile = "./Default_ReplaceOne_0p1_MB_2024/2DMassHM_TopoVaried.root"; 
-	std::string OutPutFile = "./Default_ReplaceOne_0p1_MB_2024/2DMassHM_Default.root"; 
+	std::string OutPutFile = "./Default_ReplaceOne_0p1_MB_2024/2DMassHM_TopoVaried.root"; 
+	//std::string OutPutFile = "./Default_ReplaceOne_0p1_MB_2024/2DMassHM_Default.root"; 
 	ntp_Lambda_Histogram *myHistogram = new ntp_Lambda_Histogram(mySameEventReader,OutPutFile);
 	myHistogram->InitHitogram();
 
