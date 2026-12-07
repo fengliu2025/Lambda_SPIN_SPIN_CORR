@@ -11,7 +11,7 @@
 const double ProtonTRACK_PtMin  = 0.15;   //GeV/c
 const double ProtonTRACK_PtMax  = 10000.; //GeV/c
 
-const double PionTRACK_PtMin  = 0.17;   //GeV/c
+const double PionTRACK_PtMin  = 0.15;   //GeV/c
 const double PionTRACK_PtMax  = 10000.; //GeV/c
 
 const double TRACK_EtaMax = 1.5;  //1.5;
@@ -29,8 +29,8 @@ const double LAMBDA_DauDCAMax = 1.0; //cm
 const double LAMBDA_DCAMin = -1;  //cm
 const double LAMBDA_DCAMax = 1.0; //cm 
 
-const double PROTON_DCAMin= 0.1; //cm;
-const double PION_DCAMin = 0.3; //cm;
+const double PROTON_DCAMin= 0.0; //cm;
+const double PION_DCAMin = 0.0; //cm;
 
 
 const double MIX_PtDiffMax = 0.1;

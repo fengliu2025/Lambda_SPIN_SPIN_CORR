@@ -17,7 +17,7 @@ int main(int argc, char*argv[]){
 	int file_Index = std::stoi(argv[1]);
 
 
-	bool ifAnalyzeUSUS = false;
+	bool ifAnalyzeUSUS = true;
 	bool ifReplaceBoth = false;
 
 
