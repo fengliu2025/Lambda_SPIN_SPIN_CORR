@@ -29,6 +29,7 @@ public:
 	double PiontrackPtMin; 
 	double PiontrackPtMax;
 	
+	double trackEtaMax;
 	double LambdaPtMin;
 	double LambdaPtMax;
 	double LambdaRapidityMax;
