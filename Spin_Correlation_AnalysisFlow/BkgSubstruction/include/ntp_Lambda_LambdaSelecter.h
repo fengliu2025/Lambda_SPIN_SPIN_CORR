@@ -14,8 +14,11 @@ public:
 	//select lamdbda DCAdaughters 
 	//select lambda theta
 	//select lambda DCA 
-	double trackPtMin; 
-	double trackPtMax;
+	double ProtontrackPtMin; 
+	double ProtontrackPtMax;
+	double PiontrackPtMin; 
+	double PiontrackPtMax;
+
 	double trackEtaMax;
 	double LambdaPtMin;
 	double LambdaPtMax;
@@ -66,8 +69,10 @@ public:
 ntp_Lambda_LambdaSelecter::ntp_Lambda_LambdaSelecter()
 {
 
-	trackPtMin  = TRACK_PtMin;
-	trackPtMax  = TRACK_PtMax;
+	ProtontrackPtMin  = ProtonTRACK_PtMin;
+	ProtontrackPtMax  = ProtonTRACK_PtMax;
+	PiontrackPtMin = PionTRACK_PtMin;
+	PiontrackPtMax = PionTRACK_PtMax;
 	trackEtaMax = TRACK_EtaMax;
 	LambdaPtMin = LAMBDA_PtMin;
 	LambdaPtMax = LAMBDA_PtMax;
@@ -134,7 +139,7 @@ bool ntp_Lambda_LambdaSelecter::IsGoodLambdaMass(double Pt, double Mass){
 bool ntp_Lambda_LambdaSelecter::IsGoodLambda(double pion_Pt,double proton_Pt, double pion_Eta, double proton_Eta, double Lambda_Pt, double Lambda_Rapidity, double Lambda_Mass, double Lambda_DecayL, double Lambda_Theta,double Lambda_DauDCA)
 {
 	bool goodness = true;
-	if(pion_Pt < trackPtMin || proton_Pt < trackPtMin ) goodness = false;
+	if(pion_Pt < PiontrackPtMin || proton_Pt < ProtontrackPtMin ) goodness = false;
 	if(pion_Eta < (-trackEtaMax) || pion_Eta > trackEtaMax || proton_Eta <(-trackEtaMax) || proton_Eta >trackEtaMax ) goodness = false;
 	if(Lambda_Pt < LambdaPtMin  || Lambda_Pt > LambdaPtMax ||  Lambda_Rapidity < (-LambdaRapidityMax) || Lambda_Rapidity > LambdaRapidityMax ) goodness = false;
 	//if(Lambda_Mass < LambdaMassMin || Lambda_Mass > LambdaMassMax  ) goodness = false;
