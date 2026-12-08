@@ -17,7 +17,7 @@ int main(int argc, char*argv[]){
 	int file_Index = std::stoi(argv[1]);
 
 
-	bool ifAnalyzeUSUS = false;
+	bool ifAnalyzeUSUS = true;
 	bool ifReplaceBoth = false;
 
 
@@ -133,8 +133,9 @@ int main(int argc, char*argv[]){
 
 	ntp_Lambda_LambdaSelecter *myLambdaSelecter = new ntp_Lambda_LambdaSelecter();
 	//myLambdaSelecter->InitPairMassWindow("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/Lambda_SPIN_SPIN_CORR/Spin_Correlation_AnalysisFlow/BkgSubstruction/LLbar.txt");
+	myLambdaSelecter->InitPairMassWindow("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/Lambda_SPIN_SPIN_CORR/Spin_Correlation_AnalysisFlow/BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_Default.txt");
 	//myLambdaSelecter->InitPairMassWindow("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/Lambda_SPIN_SPIN_CORR/Spin_Correlation_AnalysisFlow/BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_TopoVaried.txt");
-	myLambdaSelecter->InitPairMassWindow("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/Lambda_SPIN_SPIN_CORR/Spin_Correlation_AnalysisFlow/BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_PiPtVaried.txt");
+	//myLambdaSelecter->InitPairMassWindow("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/Lambda_SPIN_SPIN_CORR/Spin_Correlation_AnalysisFlow/BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_PiPtVaried.txt");
 
  	
 

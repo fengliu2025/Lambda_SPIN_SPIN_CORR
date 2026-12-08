@@ -13,9 +13,9 @@ void BkgSub(){
 
 
 
-	//TFile *fin=TFile::Open("./Default_ReplaceOne_0p1_MB_2024/2DMassHM_Default.root");
+	TFile *fin=TFile::Open("./Default_ReplaceOne_0p1_MB_2024/2DMassHM_Default.root");
 	//TFile *fin=TFile::Open("./Default_ReplaceOne_0p1_MB_2024/2DMassHM_TopoVaried.root");
-	TFile *fin=TFile::Open("./Default_ReplaceOne_0p1_MB_2024/2DMassHM_PiPtVaried.root");
+	//TFile *fin=TFile::Open("./Default_ReplaceOne_0p1_MB_2024/2DMassHM_PiPtVaried.root");
 	//TFile *fin=TFile::Open("./Default_ReplaceOne_0p1_MB_2024/2DMassHM_OpenTrkDCA.root");
 	TH2D *h2D_L1L2Mass2D[3][Pt_Bin][Pt_Bin][2][2][Range_Bin];
 
@@ -65,7 +65,7 @@ void BkgSub(){
 	//h2D_L1L2Mass2D[0][0][0][0][0][0];
 	//US-LS
 	//h2D_L1L2Mass2D[0][0][0][0][1][0]->Draw(); // X signal , Y bkg
-	int type_bin =0;
+	int type_bin =1;
 
 	//Define the peak and ridge range
 	int Bin_Peak_min = h2D_L1L2Mass2D[0][0][0][0][0][0]->GetXaxis()->FindBin(Peak_min);
@@ -137,8 +137,9 @@ void BkgSub(){
 
 	//output in a .txt file
 	//std::string filename = "./Default_ReplaceOne_0p1_MB_2024/LLbar_Default.txt";
+	std::string filename = "./Default_ReplaceOne_0p1_MB_2024/LL_Default.txt";
 	//std::string filename = "./Default_ReplaceOne_0p1_MB_2024/LLbar_TopoVaried.txt";
-	std::string filename = "./Default_ReplaceOne_0p1_MB_2024/LLbar_PiPtVaried.txt";
+	//std::string filename = "./Default_ReplaceOne_0p1_MB_2024/LLbar_PiPtVaried.txt";
 	//std::string filename = "./Default_ReplaceOne_0p1_MB_2024/LLbar_OpenTrkDCA.txt";
 	
 	std::ofstream out(filename);
@@ -149,7 +150,7 @@ void BkgSub(){
 
     out << std::setprecision(std::numeric_limits<double>::max_digits10);
 
-    for (int pairType = 0; pairType < 1; ++pairType) {
+    for (int pairType = 1; pairType < 2; ++pairType) {
         for (int ptX = 0; ptX < Pt_Bin; ++ptX) {
             for (int ptY = 0; ptY < Pt_Bin; ++ptY) {
                 out << "# PairType_Bin=" << pairType

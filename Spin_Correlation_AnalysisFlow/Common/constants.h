@@ -11,7 +11,7 @@
 const double ProtonTRACK_PtMin  = 0.15;   //GeV/c
 const double ProtonTRACK_PtMax  = 10000.; //GeV/c
 
-const double PionTRACK_PtMin  = 0.17;   //GeV/c
+const double PionTRACK_PtMin  = 0.15;   //GeV/c
 const double PionTRACK_PtMax  = 10000.; //GeV/c
 
 const double TRACK_EtaMax = 1.5;  //1.5;
