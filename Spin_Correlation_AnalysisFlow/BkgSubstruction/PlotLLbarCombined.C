@@ -115,7 +115,7 @@ std::map<PtPair, Rows> ReadTables(const char* filename)
 }
 } // namespace llbar_combined
 
-void PlotLLbarCombined(const char* filename = "./Default_ReplaceOne_0p1_MB_2024/LLbar_TopoVaried.txt")
+void PlotLLbarCombined(const char* filename = "./Default_ReplaceOne_0p1_MB_2024/LLbar_Default.txt")
 {
     try {
         const auto tables = llbar_combined::ReadTables(filename);

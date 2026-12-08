@@ -29,8 +29,8 @@ const double LAMBDA_DauDCAMax = 1.0; //cm
 const double LAMBDA_DCAMin = -1;  //cm
 const double LAMBDA_DCAMax = 1.0; //cm 
 
-const double PROTON_DCAMin= 0.0; //cm;
-const double PION_DCAMin = 0.0; //cm;
+const double PROTON_DCAMin= 0.5; //cm;
+const double PION_DCAMin = 0.5; //cm;
 
 
 const double MIX_PtDiffMax = 0.1;
