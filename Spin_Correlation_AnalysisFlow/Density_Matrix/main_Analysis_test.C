@@ -31,9 +31,12 @@ int main(int argc, char*argv[]){
 	std::string MixTreeDir;
 
 	if(ifAnalyzeUSUS){
-		filelist_directory = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree/filelist.txt";
-		directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree/";
-		MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree_MixTree/";
+		//filelist_directory = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree/filelist.txt";
+		//directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree/";
+		//MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MiddleTree_MixTree/";
+		filelist_directory = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MBTree/filelist.txt";
+		directory="/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MBTree/";
+		MixTreeDir = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/MBTree_MixTree/";
 	}
 	else {
 		filelist_directory = "/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024data_Aug09_v2/LSTree/filelist.txt";
@@ -65,7 +68,10 @@ int main(int argc, char*argv[]){
 	if(MidIndex > (FileList.size() -3) ) MidIndex = FileList.size() -3; 
 
 	if(ifAnalyzeUSUS){
-		s1_tmp.push_back(FileList[file_Index]);
+		//s1_tmp.push_back(FileList[file_Index]);
+		for(int i=-2 ; i < 3;i ++){
+			s1_tmp.push_back(FileList[MidIndex+i]);
+		}
 	}
 	else{
 		for(int i=-2 ; i < 3;i ++){
@@ -83,8 +89,12 @@ int main(int argc, char*argv[]){
 	}
 
 	if(ifAnalyzeUSUS){
-		std::string s2 = FileName[file_Index];
-		s2_tmp.push_back(MixTreeDir+s1+"/"+s2);
+		//std::string s2 = FileName[file_Index];
+		//s2_tmp.push_back(MixTreeDir+s1+"/"+s2);
+		for(int i=-2 ; i < 3;i ++){
+			std::string s2 = FileName[MidIndex+i];
+			s2_tmp.push_back(MixTreeDir+s1+"/"+s2);
+		}
 	}
 
 	else {

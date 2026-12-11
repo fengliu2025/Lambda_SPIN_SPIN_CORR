@@ -15,30 +15,42 @@ std::array<double, 5> ReadSignalFractions(const std::string& filename);
 
 
 void plot(){
+
+
+	
+	
+	
 	
 	//TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec7_MB_USUS_OpenTrkDCA.root","READ");
 	//TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec7_MB_USUS_OpenTrkDCA.root","READ");
-	
+	//std::array<double, 5> fractions = ReadSignalFractions("../BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_OpenTrkDCA.txt");
 
 	//TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec7_MB_USUS_TrkDCA0p5.root","READ");
 	//TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec7_MB_USUS_TrkDCA0p5.root","READ");
+	
 	TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec7_MB_USUS_PiPtVaried.root","READ");
 	TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec7_MB_USUS_PiPtVaried.root","READ");
 	TFile *fin_SE_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec7_MB_USLS_PiPtVaried.root","READ");
 	TFile *fin_ME_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec7_MB_USLS_PiPtVaried.root","READ");
+	std::array<double, 5> fractions = ReadSignalFractions("../BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_PiPtVaried.txt");
+	
 	/*
 	TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec1_MB_USUS.root","READ");
 	TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec1_MB_USUS.root","READ");
 	TFile *fin_SE_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec1_MB_USLS.root","READ");
 	TFile *fin_ME_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec1_MB_USLS.root","READ");
+	std::string OutPut = "../SystUnc/Default_ReplaceOne_0p1_MB_2024/LLbar_Default.root";
+	std::array<double, 5> fractions = ReadSignalFractions("../BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_Default.txt");
 	*/
 	/*
 	TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec7_MB_USUS_TopoVaried.root","READ");
 	TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec7_MB_USUS_TopoVaried.root","READ");
 	TFile *fin_SE_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec7_MB_USLS_TopoVaried.root","READ");
 	TFile *fin_ME_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec7_MB_USLS_TopoVaried.root","READ");
+	std::string OutPut = "../SystUnc/Default_ReplaceOne_0p1_MB_2024/LLbar_TopoVaried.root";
+	std::array<double, 5> fractions = ReadSignalFractions("../BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_TopoVaried.txt");
 	*/
-
+	
 	TH1D *h1D_SE_USUS[Range_Bin];
 	TH1D *h1D_ME_USUS[Range_Bin];
 	TH1D *h1D_SE_USLS[Range_Bin];
@@ -187,10 +199,7 @@ void plot(){
 
 
 	c->cd(3);
-	//std::array<double, 5> fractions = ReadSignalFractions("../BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_Default.txt");
-	//std::array<double, 5> fractions = ReadSignalFractions("../BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_OpenTrkDCA.txt");
-	//std::array<double, 5> fractions = ReadSignalFractions("../BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_TopoVaried.txt");
-	std::array<double, 5> fractions = ReadSignalFractions("../BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_PiPtVaried.txt");
+	
 	TGraphErrors *SignalFraction = new TGraphErrors(deltaR.size(),deltaR.data(),fractions.data(),0,0);
 	SignalFraction->SetMarkerSize(1);
 	SignalFraction->SetMarkerStyle(20);
@@ -249,6 +258,16 @@ void plot(){
 	legendc2->AddEntry(gr_BkgSub, "Bkg. Sub.", "lep");
 	legendc2->Draw();
 	
+
+	fin_SE_USUS ->Close();
+	fin_ME_USUS ->Close();
+	fin_SE_USLS ->Close();
+	fin_ME_USLS ->Close();
+	TFile *fout=TFile::Open(OutPut.c_str(),"RECREATE");
+	gr_BkgSub->Write();
+	fout->Close();
+
+
 
 
 }
