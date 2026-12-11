@@ -425,18 +425,7 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 
 		
 
-		Calculator->Reset(&Lambda1,&proton1,&pion1,&Lambda2,&proton2,&pion2);
-		Calculator->Calculation();
-
-		for(int ir =0 ; ir < Range_Type.size(); ir++ ){
-			//Fill the pair plots 
-			for(int it=0; it < NTrks_Type.size();it++){
-				//Fill Density Matrix Histgrams
-				SE_Histogramer->Fill_DensityMatrix(Pair_Type,NTrks_Type[it],Range_Type[ir]);
-				SE_Histogramer->Fill_PairPlots(&Lambda1,&Lambda2,Pair_Type,NTrks_Type[it],Range_Type[ir]); 
-
-			}
-		}
+		
 
 		
 		//----------------------------Create Mixed-Event Pairs-------------------------------
@@ -451,6 +440,27 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		FindCounterparts(&Lambda2_counterpart,&proton2_counterpart,&pion2_counterpart,Lambda2.Rapidity(), id_Lambda2,i_event, i_file, massWindow["YLow"], massWindow["YHigh"]);
 		FindCounterparts(&Lambda1_counterpart,&proton1_counterpart,&pion1_counterpart,Lambda1.Rapidity(), id_Lambda1,i_event, i_file, massWindow["XLow"], massWindow["XHigh"]);
 		
+
+
+
+		if(Lambda1_counterpart.size()==0 && Lambda2_counterpart.size()==0 ) return 0;
+
+
+
+
+		Calculator->Reset(&Lambda1,&proton1,&pion1,&Lambda2,&proton2,&pion2);
+		Calculator->Calculation();
+
+		for(int ir =0 ; ir < Range_Type.size(); ir++ ){
+			//Fill the pair plots 
+			for(int it=0; it < NTrks_Type.size();it++){
+				//Fill Density Matrix Histgrams
+				SE_Histogramer->Fill_DensityMatrix(Pair_Type,NTrks_Type[it],Range_Type[ir]);
+				SE_Histogramer->Fill_PairPlots(&Lambda1,&Lambda2,Pair_Type,NTrks_Type[it],Range_Type[ir]); 
+
+			}
+		}
+
 		//std::cout<<"test5"<<std::endl;
 
 		if(IfReplaceBoth){
