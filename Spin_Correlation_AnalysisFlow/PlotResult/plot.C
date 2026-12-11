@@ -27,21 +27,24 @@ void plot(){
 
 	//TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec7_MB_USUS_TrkDCA0p5.root","READ");
 	//TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec7_MB_USUS_TrkDCA0p5.root","READ");
-	
+	/*
 	TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec7_MB_USUS_PiPtVaried.root","READ");
 	TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec7_MB_USUS_PiPtVaried.root","READ");
 	TFile *fin_SE_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec7_MB_USLS_PiPtVaried.root","READ");
 	TFile *fin_ME_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec7_MB_USLS_PiPtVaried.root","READ");
 	std::array<double, 5> fractions = ReadSignalFractions("../BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_PiPtVaried.txt");
+	*/
 	
-	/*
-	TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec1_MB_USUS.root","READ");
-	TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec1_MB_USUS.root","READ");
+	//TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec1_MB_USUS.root","READ");
+	//TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec1_MB_USUS.root","READ");
+	TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec11_MB_USUS_Default.root","READ");
+	TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec11_MB_USUS_Default.root","READ");
+	
 	TFile *fin_SE_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec1_MB_USLS.root","READ");
 	TFile *fin_ME_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec1_MB_USLS.root","READ");
 	std::string OutPut = "../SystUnc/Default_ReplaceOne_0p1_MB_2024/LLbar_Default.root";
 	std::array<double, 5> fractions = ReadSignalFractions("../BkgSubstruction/Default_ReplaceOne_0p1_MB_2024/LLbar_Default.txt");
-	*/
+	
 	/*
 	TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec7_MB_USUS_TopoVaried.root","READ");
 	TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec7_MB_USUS_TopoVaried.root","READ");
@@ -73,8 +76,8 @@ void plot(){
 		h1D_ME_USUS[i] ->Rebin(5);
 		h1D_SE_USLS[i] ->Rebin(5);
 		h1D_ME_USLS[i] ->Rebin(5);
-		std::cout<<h1D_SE_USUS[i]->Integral()<<"/"<<h1D_ME_USUS[i]->Integral()<<std::endl;
-
+		//std::cout<<h1D_SE_USUS[i]->Integral()<<"/"<<h1D_ME_USUS[i]->Integral()<<std::endl;
+		std::cout<<h1D_SE_USUS[i]->GetEntries()<<"/"<<h1D_ME_USUS[i]->GetEntries()<<std::endl;
 		h1D_USUS[i] = (TH1D*)h1D_SE_USUS[i]->Clone(Form("h1D_cos_theta_star_PairRest_%d_%d_%d_USUS",i,NTrk_bin,type_bin));
 		h1D_USLS[i] = (TH1D*)h1D_SE_USLS[i]->Clone(Form("h1D_cos_theta_star_PairRest_%d_%d_%d_USLS",i,NTrk_bin,type_bin));
 		h1D_USUS[i]->Divide(h1D_ME_USUS[i]);
