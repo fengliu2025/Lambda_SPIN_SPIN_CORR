@@ -33,9 +33,9 @@ const double PROTON_DCAMin= 0.1; //cm;
 const double PION_DCAMin = 0.3; //cm;
 
 
-const double MIX_PtDiffMax = 0.05;
-const double MIX_RapidityDiffMax = 0.05;
-const double MIX_PhiDiffMax = 0.05;
+const double MIX_PtDiffMax = 0.03;
+const double MIX_RapidityDiffMax = 0.03;
+const double MIX_PhiDiffMax = 0.03;
 
 
 
