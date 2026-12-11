@@ -444,7 +444,8 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 
 
 		if(Lambda1_counterpart.size()==0 && Lambda2_counterpart.size()==0 ) return 0;
-
+		double contribution  =0.5 ; 
+		if(Lambda1_counterpart.size()==0 || Lambda2_counterpart.size()==0) contribution = 1.0;
 
 
 
@@ -492,8 +493,8 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 				for(int ir = 0; ir <Range_Type.size();ir++){
 					//Fill the pair plots 
 					for(int it =0;it<NTrks_Type.size();it++){
-						ME_Histogramer->Fill_PairPlots(&Lambda1,&Lambda2_counterpart[k_lambda],Pair_Type,NTrks_Type[it],Range_Type[ir], 0.5/Lambda2_counterpart.size() );
-						ME_Histogramer->Fill_DensityMatrix(Pair_Type,NTrks_Type[it],Range_Type[ir],0.5/Lambda2_counterpart.size() );
+						ME_Histogramer->Fill_PairPlots(&Lambda1,&Lambda2_counterpart[k_lambda],Pair_Type,NTrks_Type[it],Range_Type[ir], contribution/Lambda2_counterpart.size() );
+						ME_Histogramer->Fill_DensityMatrix(Pair_Type,NTrks_Type[it],Range_Type[ir],contribution/Lambda2_counterpart.size() );
 					}
 				}
 				
@@ -506,8 +507,8 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 				Calculator->Calculation();
 				for(int ir = 0; ir <Range_Type.size();ir++){
 					for(int it=0;it<NTrks_Type.size();it++){
-							ME_Histogramer->Fill_PairPlots(&Lambda1_counterpart[k_lambda],&Lambda2,Pair_Type,NTrks_Type[it],Range_Type[ir], 0.5/Lambda1_counterpart.size() );
-							ME_Histogramer->Fill_DensityMatrix(Pair_Type,NTrks_Type[it],Range_Type[ir],0.5/Lambda1_counterpart.size() );
+							ME_Histogramer->Fill_PairPlots(&Lambda1_counterpart[k_lambda],&Lambda2,Pair_Type,NTrks_Type[it],Range_Type[ir], contribution/Lambda1_counterpart.size() );
+							ME_Histogramer->Fill_DensityMatrix(Pair_Type,NTrks_Type[it],Range_Type[ir],contribution/Lambda1_counterpart.size() );
 					}
 				}
 			}
