@@ -42,8 +42,10 @@ void plot(){
 	//TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p03_MB_2024/SameEvent_Dec11_MB_USUS_Default_MustMatch.root","READ");
 	//TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p03_MB_2024/MixEvent_Dec11_MB_USUS_Default_MustMatch.root","READ");
 	
-	TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p03_MB_2024/SameEvent_Dec11_MB_USUS_CorrContri.root","READ");
-	TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p03_MB_2024/MixEvent_Dec11_MB_USUS_CorrContri.root","READ");
+	//TFile *fin_SE_USUS = TFile::Open("Default_ReplaceOne_0p03_MB_2024/SameEvent_Dec11_MB_USUS_CorrContri.root","READ");
+	//TFile *fin_ME_USUS = TFile::Open("Default_ReplaceOne_0p03_MB_2024/MixEvent_Dec11_MB_USUS_CorrContri.root","READ");
+	TFile *fin_SE_USUS = TFile::Open("Default_ReplaceBoth_0p1_MB_2024/SameEvent_Dec11_MB_USUS_Default.root","READ");
+	TFile *fin_ME_USUS = TFile::Open("Default_ReplaceBoth_0p1_MB_2024/MixEvent_Dec11_MB_USUS_Default.root","READ");
 
 	TFile *fin_SE_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/SameEvent_Dec1_MB_USLS.root","READ");
 	TFile *fin_ME_USLS = TFile::Open("Default_ReplaceOne_0p1_MB_2024/MixEvent_Dec1_MB_USLS.root","READ");
@@ -259,6 +261,7 @@ void plot(){
 	gr_BkgSub->GetYaxis()->SetTitleSize(0.06);
 	gr_BkgSub->GetYaxis()->SetRangeUser(-0.05,0.15);
 	gr_BkgSub->Draw("AP");
+	gr_BkgSub->Fit(pol0);
 	line.DrawLine(0, 0.0,2.7, 0.0);
 	
     auto* legendc2 = new TLegend(0.70, 0.74, 0.88, 0.88);
