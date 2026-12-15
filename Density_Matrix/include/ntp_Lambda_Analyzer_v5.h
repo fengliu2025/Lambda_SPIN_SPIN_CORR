@@ -657,10 +657,10 @@ int ntp_Lambda_Analyzer::Analyze_MEPair(int i_lambda,int j_lambda,int i_event,in
 			Calculator->Calculation();
 			for(int ir = 0; ir <Range_Type.size();ir++){
 				//Fill the pair plots 
-				for(int it =0;it<NTrks_Type.size();it++){
-					Histogramer->Fill_PairPlots(&Lambda1,&Lambda2_counterpart[k_lambda],TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir], contribution/Lambda2_counterpart.size() );
-					Histogramer->Fill_DensityMatrix(TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir],contribution/Lambda2_counterpart.size() );
-				}
+				
+					Histogramer->Fill_PairPlots(&Lambda1,&Lambda2_counterpart[k_lambda],TMath::Abs(Pair_Type)-1,Range_Type[ir], contribution/Lambda2_counterpart.size() );
+					Histogramer->Fill_DensityMatrix(TMath::Abs(Pair_Type)-1,Range_Type[ir],contribution/Lambda2_counterpart.size() );
+				
 			}
 			
 		}
@@ -671,10 +671,10 @@ int ntp_Lambda_Analyzer::Analyze_MEPair(int i_lambda,int j_lambda,int i_event,in
 			Calculator->Reset(&Lambda1_counterpart[k_lambda],&proton1_counterpart[k_lambda],&pion1_counterpart[k_lambda],&Lambda2,&proton2,&pion2);
 			Calculator->Calculation();
 			for(int ir = 0; ir <Range_Type.size();ir++){
-				for(int it=0;it<NTrks_Type.size();it++){
-						Histogramer->Fill_PairPlots(&Lambda1_counterpart[k_lambda],&Lambda2,TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir], contribution/Lambda1_counterpart.size() );
-						Histogramer->Fill_DensityMatrix(TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir],contribution/Lambda1_counterpart.size() );
-				}
+				
+						Histogramer->Fill_PairPlots(&Lambda1_counterpart[k_lambda],&Lambda2,TMath::Abs(Pair_Type)-1,Range_Type[ir], contribution/Lambda1_counterpart.size() );
+						Histogramer->Fill_DensityMatrix(TMath::Abs(Pair_Type)-1,Range_Type[ir],contribution/Lambda1_counterpart.size() );
+				
 			}
 
 
