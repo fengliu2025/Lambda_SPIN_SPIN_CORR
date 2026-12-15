@@ -642,7 +642,14 @@ int ntp_Lambda_Analyzer::Analyze_MEPair(int i_lambda,int j_lambda,int i_event,in
 		FindCounterparts(&Lambda2_counterpart,&proton2_counterpart,&pion2_counterpart,Lambda2.Rapidity(), id_Lambda2,i_event, i_file );
 		FindCounterparts(&Lambda1_counterpart,&proton1_counterpart,&pion1_counterpart,Lambda1.Rapidity(), id_Lambda1,i_event, i_file );
 		
-		/*
+
+
+		if(Lambda1_counterpart.size()==0 && Lambda2_counterpart.size()==0 ) return 0;
+		double contribution  =0.5 ; 
+		if(Lambda1_counterpart.size()==0 || Lambda2_counterpart.size()==0) contribution = 1.0;
+
+
+		
 		//-------------------------Default--------------------------------
 		for(int k_lambda = 0; k_lambda < Lambda2_counterpart.size();k_lambda++){
 			//Calculate the Density Matrix
@@ -651,8 +658,8 @@ int ntp_Lambda_Analyzer::Analyze_MEPair(int i_lambda,int j_lambda,int i_event,in
 			for(int ir = 0; ir <Range_Type.size();ir++){
 				//Fill the pair plots 
 				for(int it =0;it<NTrks_Type.size();it++){
-					Histogramer->Fill_PairPlots(&Lambda1,&Lambda2_counterpart[k_lambda],TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir], 0.5/Lambda2_counterpart.size() );
-					Histogramer->Fill_DensityMatrix(TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir],0.5/Lambda2_counterpart.size() );
+					Histogramer->Fill_PairPlots(&Lambda1,&Lambda2_counterpart[k_lambda],TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir], contribution/Lambda2_counterpart.size() );
+					Histogramer->Fill_DensityMatrix(TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir],contribution/Lambda2_counterpart.size() );
 				}
 			}
 			
@@ -665,8 +672,8 @@ int ntp_Lambda_Analyzer::Analyze_MEPair(int i_lambda,int j_lambda,int i_event,in
 			Calculator->Calculation();
 			for(int ir = 0; ir <Range_Type.size();ir++){
 				for(int it=0;it<NTrks_Type.size();it++){
-						Histogramer->Fill_PairPlots(&Lambda1_counterpart[k_lambda],&Lambda2,TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir], 0.5/Lambda1_counterpart.size() );
-						Histogramer->Fill_DensityMatrix(TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir],0.5/Lambda1_counterpart.size() );
+						Histogramer->Fill_PairPlots(&Lambda1_counterpart[k_lambda],&Lambda2,TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir], contribution/Lambda1_counterpart.size() );
+						Histogramer->Fill_DensityMatrix(TMath::Abs(Pair_Type)-1,NTrks_Type[it],Range_Type[ir],contribution/Lambda1_counterpart.size() );
 				}
 			}
 
@@ -674,9 +681,8 @@ int ntp_Lambda_Analyzer::Analyze_MEPair(int i_lambda,int j_lambda,int i_event,in
 		}
 		//-------------------------Default--------------------------------
 
-		*/
-
 		
+		/*
 		//-----------replacing both lambda at the same time-----------------------------
 		for(int k1_lambda = 0; k1_lambda < Lambda1_counterpart.size();k1_lambda++){
 			for(int k2_lambda = 0; k2_lambda < Lambda2_counterpart.size();k2_lambda++){
@@ -692,7 +698,7 @@ int ntp_Lambda_Analyzer::Analyze_MEPair(int i_lambda,int j_lambda,int i_event,in
 			}
 		}
 		//-----------replacing both lambda at the same time-----------------------------
-		
+		*/
 		return 1;
 
 }
