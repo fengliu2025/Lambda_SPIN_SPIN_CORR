@@ -29,19 +29,20 @@ void PrintMatrix(){
 	double g[9];
 	double f[9];
 	double G[9][9];
-	h1D_G[8][8][1][0]->Draw();
+	h1D_g[8][0][0]->Draw();
+	int range_index =0;
 	for(int i=0;i<9;i++){
-		g[i] = h1D_g[i][0][0]->GetMean();
-		f[i] = h1D_f[i][0][0]->GetMean();
+		g[i] = h1D_g[i][range_index][0]->GetMean();
+		f[i] = h1D_f[i][range_index][0]->GetMean();
 	}
 	for(int i=0;i<9;i++){
 		for(int j=0;j<9;j++){
-			G[i][j] =h1D_G[i][j][0][0]->GetMean();
+			G[i][j] =h1D_G[i][j][range_index][0]->GetMean();
 		}
 	}
 
 	for(int i=0;i<9;i++){
-		std::cout<< g[i]<<"+/-" <<h1D_g[i][0][0]->GetMeanError() <<" | ";
+		std::cout<<f[i]- g[i]<<"+/-"<< h1D_f[i][range_index][0]->GetMeanError()<<" | ";
 		for(int j=0;j<9;j++){
 			std::cout<<G[i][j]-f[i]*g[j]<<"	";
 		}

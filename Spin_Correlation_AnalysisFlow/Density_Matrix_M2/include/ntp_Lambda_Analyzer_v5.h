@@ -37,6 +37,7 @@ public:
 	ntp_Lambda_Histogram  *SE_Histogramer; 
 
 	std::vector<std::vector<bool>> IsGoodLambda;
+	std::vector<std::vector<float>> Vz;
 	std::vector<std::vector<float>> pair_pt;
 	std::vector<std::vector<float>> pair_y;
 	std::vector<std::vector<float>> pair_eta;
@@ -86,6 +87,7 @@ ntp_Lambda_Analyzer::ntp_Lambda_Analyzer(ntp_Lambda_Reader *reader1, ntp_Lambda_
 
 void ntp_Lambda_Analyzer::Fill_MixPool(int i_File){
 	IsGoodLambda.clear();
+	Vz.clear();
 	pair_pt.clear();
 	pair_y.clear();
 	pair_eta.clear();
@@ -123,6 +125,7 @@ void ntp_Lambda_Analyzer::Fill_MixPool(int i_File){
 		Long64_t N_Events=MixEvent_Reader->fChain->GetEntries();
 		std::cout<<"MixEvent_Reader->fChain->GetEntries():"<<N_Events<<std::endl;
 		std::vector<bool> IsGoodLambda_tmp;
+		std::vector<float> Vz_tmp;
 		std::vector<float> pair_pt_tmp;
 		std::vector<float> pair_y_tmp;
 		std::vector<float> pair_eta_tmp;
@@ -151,6 +154,7 @@ void ntp_Lambda_Analyzer::Fill_MixPool(int i_File){
 			if(MixEvent_Reader->NLambda!=1 || !EventSelecter->IsGoodEvent(TriggerIDList,MixEvent_Reader->Vz)  ){
 			//if(MixEvent_Reader->NLambda!=1){
 				IsGoodLambda_tmp.push_back(0);
+				Vz_tmp.push_back(0);
 				pair_pt_tmp.push_back(0);
 				pair_y_tmp.push_back(0);
 				pair_eta_tmp.push_back(0);
@@ -184,6 +188,7 @@ void ntp_Lambda_Analyzer::Fill_MixPool(int i_File){
 				 			   );
 			if(!isGoodLambda){
 				IsGoodLambda_tmp.push_back(0);
+				Vz_tmp.push_back(0);
 				pair_pt_tmp.push_back(0);
 				pair_y_tmp.push_back(0);
 				pair_eta_tmp.push_back(0);
@@ -201,6 +206,7 @@ void ntp_Lambda_Analyzer::Fill_MixPool(int i_File){
 			}
 
 			IsGoodLambda_tmp.push_back(true);
+			Vz_tmp.push_back(MixEvent_Reader->Vz);
 			pair_pt_tmp.push_back(MixEvent_Reader->pair_pt[0]);
 			pair_y_tmp.push_back(v.Rapidity());
 			pair_eta_tmp.push_back(MixEvent_Reader->pair_eta[0]);
@@ -220,6 +226,7 @@ void ntp_Lambda_Analyzer::Fill_MixPool(int i_File){
 		}
 		//--------------------------------------------END i_mixevent Loop-----------------------------------------------
 		IsGoodLambda.push_back(IsGoodLambda_tmp);
+		Vz.push_back(Vz_tmp);
 		pair_pt.push_back(pair_pt_tmp);
 		pair_y.push_back(pair_y_tmp);
 		pair_eta.push_back(pair_eta_tmp);
@@ -313,12 +320,16 @@ void ntp_Lambda_Analyzer::FindCounterparts(std::vector<TLorentzVector> *Lambda_c
 
 			
 			if(!IsGoodLambda[i_mixfile][tmp_EventIndex]) continue;
+			bool IsGoodVz = true;
+			if( TMath::Abs(Vz[i_mixfile][tmp_EventIndex]- SameEvent_Reader->Vz) > 5 ) IsGoodVz = false;
 
 			int isGoodCounterPart = LambdaSelecter->IsGoodLambdaCounterpart(pair_pt[i_mixfile][tmp_EventIndex], SameEvent_Reader->pair_pt[I_LAMBDA],
 																	  pair_y[i_mixfile][tmp_EventIndex],rapidity,
 																	  pair_phi[i_mixfile][tmp_EventIndex], SameEvent_Reader->pair_phi[I_LAMBDA],
 																	  pair_charge[i_mixfile][tmp_EventIndex], SameEvent_Reader->pair_charge[I_LAMBDA],
-																	  p1_ch[i_mixfile][tmp_EventIndex], SameEvent_Reader->p1_ch[I_LAMBDA] );
+																	  p1_ch[i_mixfile][tmp_EventIndex], SameEvent_Reader->p1_ch[I_LAMBDA] )
+								&&  IsGoodVz
+									;
 			if(!isGoodCounterPart) continue;
 			if(pair_mass[i_mixfile][tmp_EventIndex] < MassLow || pair_mass[i_mixfile][tmp_EventIndex] > MassHigh ) continue;
 			TLorentzVector lambda; lambda.SetPtEtaPhiM( pair_pt[i_mixfile][tmp_EventIndex] , pair_eta[i_mixfile][tmp_EventIndex] , pair_phi[i_mixfile][tmp_EventIndex] , pair_mass[i_mixfile][tmp_EventIndex] );
