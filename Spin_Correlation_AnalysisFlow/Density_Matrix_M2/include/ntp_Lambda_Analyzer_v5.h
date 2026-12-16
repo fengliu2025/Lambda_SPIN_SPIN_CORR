@@ -35,7 +35,6 @@ public:
 
 	ntp_Lambda_Calculator *Calculator;
 	ntp_Lambda_Histogram  *SE_Histogramer; 
-	ntp_Lambda_Histogram  *ME_Histogramer; 
 
 	std::vector<std::vector<bool>> IsGoodLambda;
 	std::vector<std::vector<float>> pair_pt;
@@ -61,13 +60,12 @@ public:
 	bool IfReplaceBoth = false;
 
 	ntp_Lambda_Analyzer();
-	ntp_Lambda_Analyzer(ntp_Lambda_Reader *reader1, ntp_Lambda_Reader *reader2, ntp_Lambda_Calculator *calculator, ntp_Lambda_Histogram *SE_hisogram,ntp_Lambda_Histogram *ME_hisogram ,ntp_Lambda_MixTreeReader *mixtreeReader, ntp_Lambda_EventSelecter *eventSelecter, ntp_Lambda_LambdaSelecter *lambdaSelecter  );
+	ntp_Lambda_Analyzer(ntp_Lambda_Reader *reader1, ntp_Lambda_Reader *reader2, ntp_Lambda_Calculator *calculator, ntp_Lambda_Histogram *SE_hisogram,ntp_Lambda_MixTreeReader *mixtreeReader, ntp_Lambda_EventSelecter *eventSelecter, ntp_Lambda_LambdaSelecter *lambdaSelecter  );
 	~ntp_Lambda_Analyzer();
 	
 	void Fill_MixPool(int i_File);
 	int Pair_Type_Classifier(int idx1, int idx2);
 	std::vector<int> Range_Type_Classifier(TLorentzVector *v1, TLorentzVector *v2);
-	std::vector<int> NTrks_Type_Classifier(TLorentzVector *v1, TLorentzVector *v2);
 	void FindCounterparts(std::vector<TLorentzVector> *Lambda_counterpart,std::vector<TLorentzVector> *proton_counterpart,std::vector<TLorentzVector> *pion_counterpart,double rapidity,int I_LAMBDA,int I_EVENT,int I_FILE,double MassLow, double MassHigh);
 	int Analyze_Pair(int i_lambda,int j_lambda,int i_event,int i_file);
 	void Analysis();
@@ -81,7 +79,7 @@ ntp_Lambda_Analyzer::ntp_Lambda_Analyzer(){
 }
 
 ntp_Lambda_Analyzer::ntp_Lambda_Analyzer(ntp_Lambda_Reader *reader1, ntp_Lambda_Reader *reader2, ntp_Lambda_Calculator *calculator, ntp_Lambda_Histogram *SE_hisogram,ntp_Lambda_Histogram *ME_hisogram,ntp_Lambda_MixTreeReader *mixtreeReader, ntp_Lambda_EventSelecter *eventSelecter, ntp_Lambda_LambdaSelecter *lambdaSelecter )
-: SameEvent_Reader(reader1),MixEvent_Reader(reader2),Calculator(calculator),SE_Histogramer(SE_hisogram),ME_Histogramer(ME_hisogram) , MixTreeReader(mixtreeReader), EventSelecter(eventSelecter), LambdaSelecter(lambdaSelecter)
+: SameEvent_Reader(reader1),MixEvent_Reader(reader2),Calculator(calculator),SE_Histogramer(SE_hisogram), MixTreeReader(mixtreeReader), EventSelecter(eventSelecter), LambdaSelecter(lambdaSelecter)
 {
 
 }
@@ -287,25 +285,6 @@ std::vector <int> ntp_Lambda_Analyzer::Range_Type_Classifier(TLorentzVector *v1,
 }
 
 
-std::vector<int> ntp_Lambda_Analyzer::NTrks_Type_Classifier(TLorentzVector *v1, TLorentzVector *v2){
-
-		int NTrks_InWindow = 0 ; 
-		
-		for(int i_trk = 0 ; i_trk < SameEvent_Reader->track_Number; i_trk++ ){
-		 	if( TMath::Abs(SameEvent_Reader->track_dca[i_trk]) < 0.5  ) NTrks_InWindow ++;
-		}
-		
-		std::vector<int> NTrksBinFlag; NTrksBinFlag.clear();
-		for(int i = 0 ; i < NTrks_Bin ; i++){
-			if( NTrks_InWindow >= NTrks_Low[i] && NTrks_InWindow <= NTrks_High[i] ){
-				NTrksBinFlag.push_back(i);
-			}
-		}
-		
-		return NTrksBinFlag;
-
-}
-
 
 
 void ntp_Lambda_Analyzer::FindCounterparts(std::vector<TLorentzVector> *Lambda_counterpart,std::vector<TLorentzVector> *proton_counterpart,std::vector<TLorentzVector> *pion_counterpart,double rapidity,int I_LAMBDA,int I_EVENT,int I_FILE,double MassLow, double MassHigh){
@@ -414,8 +393,7 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		TLorentzVector pion2;     pion2.SetPtEtaPhiM( SameEvent_Reader->p2_pt[id_Lambda2]  , SameEvent_Reader->p2_eta[id_Lambda2]  , SameEvent_Reader->p2_phi[id_Lambda2]  , MASS_PION                                );
 		//---------------------------Range Type Classification-------------------------------
 		std::vector<int> Range_Type  = Range_Type_Classifier(&Lambda1,&Lambda2);
-		std::vector<int> NTrks_Type  = NTrks_Type_Classifier(&Lambda1,&Lambda2);
-		if(Range_Type.size()==0 ||NTrks_Type.size()==0 ) return 0;
+		if(Range_Type.size()==0  ) return 0;
 		
 		//select the pair mass here 
 
@@ -423,20 +401,6 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		if(Lambda1.M() < massWindow["XLow"] || Lambda1.M() > massWindow["XHigh"] ) return 0;
 		if(Lambda2.M() < massWindow["YLow"] || Lambda2.M() > massWindow["YHigh"] ) return 0;
 
-		
-
-		Calculator->Reset(&Lambda1,&proton1,&pion1,&Lambda2,&proton2,&pion2);
-		Calculator->Calculation();
-
-		for(int ir =0 ; ir < Range_Type.size(); ir++ ){
-			//Fill the pair plots 
-			for(int it=0; it < NTrks_Type.size();it++){
-				//Fill Density Matrix Histgrams
-				SE_Histogramer->Fill_DensityMatrix(Pair_Type,NTrks_Type[it],Range_Type[ir]);
-				SE_Histogramer->Fill_PairPlots(&Lambda1,&Lambda2,Pair_Type,NTrks_Type[it],Range_Type[ir]); 
-
-			}
-		}
 
 		
 		//----------------------------Create Mixed-Event Pairs-------------------------------
@@ -451,7 +415,29 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 		FindCounterparts(&Lambda2_counterpart,&proton2_counterpart,&pion2_counterpart,Lambda2.Rapidity(), id_Lambda2,i_event, i_file, massWindow["YLow"], massWindow["YHigh"]);
 		FindCounterparts(&Lambda1_counterpart,&proton1_counterpart,&pion1_counterpart,Lambda1.Rapidity(), id_Lambda1,i_event, i_file, massWindow["XLow"], massWindow["XHigh"]);
 		
-		//std::cout<<"test5"<<std::endl;
+		
+
+		if(Lambda2_counterpart.size()==0 &&Lambda1_counterpart.size()==0 ) return 0;
+
+		Calculator->Reset(&Lambda1,&proton1,&pion1,&Lambda2,&proton2,&pion2);
+		Calculator->Calculation();
+
+		for(int ir =0 ; ir < Range_Type.size(); ir++ ){
+			//Fill the pair plots 
+			//Fill f
+			SE_Histogramer->Fill_f(Pair_Type,Range_Type[ir]);
+			SE_Histogramer->Fill_PairPlots(&Lambda1,&Lambda2,Pair_Type,NTrks_Type[it],Range_Type[ir]); 
+
+			
+		}
+
+
+		std::vector<double> g_tmp[9];
+		std::vector<double> G_tmp[9][9];
+
+		double g_tmp_mean[9];
+		double G_tmp_mean[9][9];
+
 
 		if(IfReplaceBoth){
 			//-----------replacing both lambda at the same time-----------------------------
@@ -460,11 +446,12 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 					//Calculate the Density Matrix
 					Calculator->Reset(&Lambda1_counterpart[k1_lambda],&proton1_counterpart[k1_lambda],&pion1_counterpart[k1_lambda],&Lambda2_counterpart[k2_lambda],&proton2_counterpart[k2_lambda],&pion2_counterpart[k2_lambda]);
 					Calculator->Calculation();
-					for(int ir = 0; ir <Range_Type.size();ir++){
-						//Fill the pair plots 
-						for(int it =0;it<NTrks_Type.size();it++){
-							ME_Histogramer->Fill_PairPlots(&Lambda1_counterpart[k1_lambda],&Lambda2_counterpart[k2_lambda],Pair_Type,NTrks_Type[it],Pair_Type, 1.0/(Lambda2_counterpart.size()*Lambda1_counterpart.size() ) );
-							ME_Histogramer->Fill_DensityMatrix(Pair_Type,NTrks_Type[it],Range_Type[ir],1.0/(Lambda2_counterpart.size()*Lambda1_counterpart.size() ) );
+					for(int i=0;i <9;i++){
+						g_tmp[i].push_back(Calculator->f[i]);
+					}
+					for(int i=0;i < 9 ; i++){
+						for(int j=0;j<9;j++){
+							G_tmp[i][j].push_back(Calculator->ff[i][j]);
 						}
 					}
 					
@@ -479,13 +466,15 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 				//Calculate the Density Matrix
 				Calculator->Reset(&Lambda1,&proton1,&pion1,&Lambda2_counterpart[k_lambda],&proton2_counterpart[k_lambda],&pion2_counterpart[k_lambda]);
 				Calculator->Calculation();
-				for(int ir = 0; ir <Range_Type.size();ir++){
-					//Fill the pair plots 
-					for(int it =0;it<NTrks_Type.size();it++){
-						ME_Histogramer->Fill_PairPlots(&Lambda1,&Lambda2_counterpart[k_lambda],Pair_Type,NTrks_Type[it],Range_Type[ir], 0.5/Lambda2_counterpart.size() );
-						ME_Histogramer->Fill_DensityMatrix(Pair_Type,NTrks_Type[it],Range_Type[ir],0.5/Lambda2_counterpart.size() );
+				for(int i=0;i <9;i++){
+						g_tmp[i].push_back(Calculator->f[i]);
+				}
+				for(int i=0;i < 9 ; i++){
+					for(int j=0;j<9;j++){
+						G_tmp[i][j].push_back(Calculator->ff[i][j]);
 					}
 				}
+				
 				
 			}
 
@@ -494,16 +483,42 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 				//Calculate the Density Matrix
 				Calculator->Reset(&Lambda1_counterpart[k_lambda],&proton1_counterpart[k_lambda],&pion1_counterpart[k_lambda],&Lambda2,&proton2,&pion2);
 				Calculator->Calculation();
-				for(int ir = 0; ir <Range_Type.size();ir++){
-					for(int it=0;it<NTrks_Type.size();it++){
-							ME_Histogramer->Fill_PairPlots(&Lambda1_counterpart[k_lambda],&Lambda2,Pair_Type,NTrks_Type[it],Range_Type[ir], 0.5/Lambda1_counterpart.size() );
-							ME_Histogramer->Fill_DensityMatrix(Pair_Type,NTrks_Type[it],Range_Type[ir],0.5/Lambda1_counterpart.size() );
+				for(int i=0;i <9;i++){
+						g_tmp[i].push_back(Calculator->f[i]);
+				}
+				for(int i=0;i < 9 ; i++){
+					for(int j=0;j<9;j++){
+						G_tmp[i][j].push_back(Calculator->ff[i][j]);
 					}
 				}
+				
 			}
 			//-------------------------Default--------------------------------
 		}
 		
+
+       	for(int i=0;i<9;i++){
+				g_tmp_mean[i] =  std::accumulate(g_tmp[i].begin(), g_tmp[i].end(), 0.0) / g_tmp[i].size();
+       	}
+
+       	for(int i=0;i<9;i++){
+       		for(int j=0;j<9;j++){
+       			G_tmp_mean[i][j]  =  std::accumulate(G_tmp[i][j].begin(), G_tmp[i][j].end(), 0.0) / G_tmp[i][j].size();
+       		}
+       	}
+
+		for(int ir = 0; ir <Range_Type.size();ir++){
+			for(int i=0;i<9;i++){
+				SE_Histogramer->h1D_g[i][ir][Pair_Type]->Fill(g_tmp_mean[i]);
+			}
+
+			for(int i=0;i<9;i++){
+				for(int j=0;j<9;j++){
+					SE_Histogramer->h1D_G[i][j][ir][Pair_Type]->Fill(G_tmp_mean[i][j]);	
+				}
+			}	
+		}
+
 
 		
 		return 1;

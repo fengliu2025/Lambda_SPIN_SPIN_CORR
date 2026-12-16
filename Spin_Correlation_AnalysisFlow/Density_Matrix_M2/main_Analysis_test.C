@@ -106,7 +106,7 @@ int main(int argc, char*argv[]){
 	InputFile_MixTree.push_back(s2_tmp);
 
 	
-	std::string ME_OutPutFile = std::string("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024Result/MixEvent/") + Form("MixEvent_%d.root",file_Index) ; //Mix Event 
+	//std::string ME_OutPutFile = std::string("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024Result/MixEvent/") + Form("MixEvent_%d.root",file_Index) ; //Mix Event 
 	std::string SE_OutPutFile = std::string("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/2024Result/SameEvent/") + Form("SameEvent_%d.root",file_Index) ; //Same Event 
 	
 
@@ -120,16 +120,16 @@ int main(int argc, char*argv[]){
 
 	ntp_Lambda_Calculator *myCalculator = new ntp_Lambda_Calculator();
 	ntp_Lambda_Histogram *mySE_Histogram = new ntp_Lambda_Histogram(mySameEventReader,myCalculator,SE_OutPutFile,"SE");
-	ntp_Lambda_Histogram *myME_Histogram = new ntp_Lambda_Histogram(mySameEventReader,myCalculator,ME_OutPutFile,"ME");
+	//ntp_Lambda_Histogram *myME_Histogram = new ntp_Lambda_Histogram(mySameEventReader,myCalculator,ME_OutPutFile,"ME");
 	mySE_Histogram->InitHitogram();
 	myME_Histogram->InitHitogram();
 
 	ntp_Lambda_EventSelecter *myEventSelecter = new ntp_Lambda_EventSelecter();
-	myEventSelecter->AllowedTriggerId.push_back(910001);
-	myEventSelecter->AllowedTriggerId.push_back(910003);
-	myEventSelecter->AllowedTriggerId.push_back(910013);
-	//myEventSelecter->AllowedTriggerId.push_back(910802);
-	//myEventSelecter->AllowedTriggerId.push_back(910804);
+	//myEventSelecter->AllowedTriggerId.push_back(910001);
+	//myEventSelecter->AllowedTriggerId.push_back(910003);
+	//myEventSelecter->AllowedTriggerId.push_back(910013);
+	myEventSelecter->AllowedTriggerId.push_back(910802);
+	myEventSelecter->AllowedTriggerId.push_back(910804);
 
 	ntp_Lambda_LambdaSelecter *myLambdaSelecter = new ntp_Lambda_LambdaSelecter();
 	//myLambdaSelecter->InitPairMassWindow("/gpfs01/star/pwg/fliu/LL_Spin_Correlation/Lambda_SPIN_SPIN_CORR/Spin_Correlation_AnalysisFlow/BkgSubstruction/LLbar.txt");
@@ -140,12 +140,12 @@ int main(int argc, char*argv[]){
  	
 
 	
-	ntp_Lambda_Analyzer *myAnalyzer = new ntp_Lambda_Analyzer(mySameEventReader,myMixEventReader,myCalculator,mySE_Histogram,myME_Histogram,myMixTreeReader,myEventSelecter,myLambdaSelecter);
+	ntp_Lambda_Analyzer *myAnalyzer = new ntp_Lambda_Analyzer(mySameEventReader,myMixEventReader,myCalculator,mySE_Histogram,myMixTreeReader,myEventSelecter,myLambdaSelecter);
 	myAnalyzer->IfAnalyzeUSUS = ifAnalyzeUSUS;
 	myAnalyzer->IfReplaceBoth = ifReplaceBoth;
 	myAnalyzer->Analysis();
 
 	mySE_Histogram->WriteAll();
-	myME_Histogram->WriteAll();
+	//myME_Histogram->WriteAll();
 	return 0;
 }

@@ -48,36 +48,21 @@ public :
 
 
 	//Histograms for Pair Plots
-	TH2D *h2D_L1Mass_L2Mass[Range_Bin][NTrks_Bin][3];
+	TH2D *h2D_L1Mass_L2Mass[Range_Bin][3];
 	TH2D *h2D_L1Pt_L2Pt[Range_Bin][NTrks_Bin][3];
-	TH2D *h2D_L1Phi_L2Phi[Range_Bin][NTrks_Bin][3];
-	TH2D *h2D_L1Eta_L2Eta[Range_Bin][NTrks_Bin][3];
+	TH2D *h2D_L1Phi_L2Phi[Range_Bin][3];
+	TH2D *h2D_L1Eta_L2Eta[Range_Bin][3];
 
 	TH2D *h2D_PairMass_deltaR[3];
 	//Histograms for density matrix 
-	TH1D *h1D_B_a_1[Range_Bin][NTrks_Bin][3];
-	TH1D *h1D_B_a_2[Range_Bin][NTrks_Bin][3];
-	TH1D *h1D_B_a_3[Range_Bin][NTrks_Bin][3];
-
-	TH1D *h1D_B_b_1[Range_Bin][NTrks_Bin][3];
-	TH1D *h1D_B_b_2[Range_Bin][NTrks_Bin][3];
-	TH1D *h1D_B_b_3[Range_Bin][NTrks_Bin][3];
-
-	TH1D *h1D_C_11[Range_Bin][NTrks_Bin][3];
-	TH1D *h1D_C_12[Range_Bin][NTrks_Bin][3];
-	TH1D *h1D_C_13[Range_Bin][NTrks_Bin][3];
-
-	TH1D *h1D_C_21[Range_Bin][NTrks_Bin][3];
-	TH1D *h1D_C_22[Range_Bin][NTrks_Bin][3];
-	TH1D *h1D_C_23[Range_Bin][NTrks_Bin][3];
+	
 
 
-	TH1D *h1D_C_31[Range_Bin][NTrks_Bin][3];
-	TH1D *h1D_C_32[Range_Bin][NTrks_Bin][3];
-	TH1D *h1D_C_33[Range_Bin][NTrks_Bin][3];
+	//g_i
+	TH1D *h1D_g[9][Range_Bin][3]; // estimate by mix event
+	TH1D *h1D_f[9][Range_Bin][3]; // estimate by same event 
+	TH1D *h1D_G[9][9][Range_Bin][3]; //estimate by mix event
 
-	TH1D *h1D_cos_theta_star_Lab[Range_Bin][NTrks_Bin][3];
-	TH1D *h1D_cos_theta_star_PairRest[Range_Bin][NTrks_Bin][3];
 
 
 	
@@ -87,7 +72,6 @@ public :
 	TH1D *h1D_Trigger;
 	TH1D *h1D_MB_Trigger;
 	TH1D *h1D_HM_Trigger;
-
 	TH1D *h1D_MB_HM_Trigger;
 
 	
@@ -98,8 +82,9 @@ public :
 	ntp_Lambda_Histogram(ntp_Lambda_Reader *reader,ntp_Lambda_Calculator *calculator,std::string outPutFile,std::string label);
 	void InitHitogram();
 	void Fill_QAplots(std::vector<int> GoodLambdaFlag);
-	void Fill_PairPlots(TLorentzVector *v1, TLorentzVector*v2,int type_bin , int track_bin ,int range_bin,double weight=1.0);
-	void Fill_DensityMatrix(int type_bin , int track_bin, int range_bin, double weight =1.0) ;
+	void Fill_PairPlots(TLorentzVector *v1, TLorentzVector*v2, int track_bin ,int range_bin,double weight=1.0);
+	void Fill_f(int type_bin ,  int range_bin) ;
+	void Fill_gAndG(int type_bin ,  int range_bin, double weight) ;
 	void Reset();
 
 	void WriteAll();
@@ -145,42 +130,40 @@ void ntp_Lambda_Histogram::InitHitogram(){
 	for(int i_type = 0 ; i_type < 3 ;i_type++){
 		h2D_PairMass_deltaR[i_type]   = new TH2D(Form("h2D_PairMass_deltaR_%d_%s",i_type,unique_label.c_str()),Form("h2D_PairMass_deltaR_%d_%s",i_type,unique_label.c_str()),400,2,6,100,0,4);
 
-		for(int i_trk = 0 ; i_trk < NTrks_Bin;i_trk++){
-
-
 			for(int i_ran = 0 ; i_ran < Range_Bin ; i_ran++){
-				h2D_L1Mass_L2Mass[i_ran][i_trk][i_type] = new TH2D(Form("h2D_L1Mass_L2Mass_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h2D_L1Mass_L2Mass_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),200,1.07,1.20,200,1.07,1.20);
-				h2D_L1Pt_L2Pt[i_ran][i_trk][i_type]     = new TH2D(Form("h2D_L1Pt_L2Pt_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h2D_L1Pt_L2Pt_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,0,10,100,0,10);
-				h2D_L1Phi_L2Phi[i_ran][i_trk][i_type]   = new TH2D(Form("h2D_L1Phi_L2Phi_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h2D_L1Phi_L2Phi_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-2*TMath::Pi(),2*TMath::Pi(),100,-2*TMath::Pi(),2*TMath::Pi());
-				h2D_L1Eta_L2Eta[i_ran][i_trk][i_type]   = new TH2D(Form("h2D_L1Eta_L2Eta_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h2D_L1Eta_L2Eta_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-3,3,100,-3,3);
+				h2D_L1Mass_L2Mass[i_ran][i_type] = new TH2D(Form("h2D_L1Mass_L2Mass_%d_%d_%s",i_ran,i_type,unique_label.c_str()),Form("h2D_L1Mass_L2Mass_%d_%d_%s",i_ran,i_type,unique_label.c_str()),200,1.07,1.20,200,1.07,1.20);
+				h2D_L1Pt_L2Pt[i_ran][i_type]     = new TH2D(Form("h2D_L1Pt_L2Pt_%d_%d_%s",i_ran,i_type,unique_label.c_str()),Form("h2D_L1Pt_L2Pt_%d_%d_%s",i_ran,i_type,unique_label.c_str()),100,0,10,100,0,10);
+				h2D_L1Phi_L2Phi[i_ran][i_type]   = new TH2D(Form("h2D_L1Phi_L2Phi_%d_%d_%s",i_ran,i_type,unique_label.c_str()),Form("h2D_L1Phi_L2Phi_%d_%d_%s",i_ran,i_type,unique_label.c_str()),100,-2*TMath::Pi(),2*TMath::Pi(),100,-2*TMath::Pi(),2*TMath::Pi());
+				h2D_L1Eta_L2Eta[i_ran][i_type]   = new TH2D(Form("h2D_L1Eta_L2Eta_%d_%d_%s",i_ran,i_type,unique_label.c_str()),Form("h2D_L1Eta_L2Eta_%d_%d_%s",i_ran,i_type,unique_label.c_str()),100,-3,3,100,-3,3);
 
-	
-				h1D_B_a_1[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_a_1_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_a_1_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_B_a_2[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_a_2_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_a_2_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_B_a_3[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_a_3_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_a_3_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-
-				h1D_B_b_1[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_b_1_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_b_1_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_B_b_2[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_b_2_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_b_2_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_B_b_3[i_ran][i_trk][i_type] = new TH1D(Form("h1D_B_b_3_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_B_b_3_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-
-				h1D_C_11[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_11_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_11_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_C_12[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_12_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_12_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_C_13[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_13_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_13_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-
-				h1D_C_21[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_21_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_21_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_C_22[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_22_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_22_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_C_23[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_23_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_23_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-
-
-				h1D_C_31[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_31_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_31_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_C_32[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_32_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_32_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_C_33[i_ran][i_trk][i_type]  = new TH1D(Form("h1D_C_33_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_C_33_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-
-				h1D_cos_theta_star_Lab[i_ran][i_trk][i_type] = new TH1D(Form("h1D_cos_theta_star_Lab_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_cos_theta_star_Lab_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
-				h1D_cos_theta_star_PairRest[i_ran][i_trk][i_type] =new TH1D(Form("h1D_cos_theta_star_PairRest_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),Form("h1D_cos_theta_star_PairRest_%d_%d_%d_%s",i_ran,i_trk,i_type,unique_label.c_str()),100,-1,1);
 			}
 		}
 	}
+
+
+	for(int i=0; i < 9; i++){
+		for(int i_ran = 0; i_ran < Range_Bin; i_ran++){
+			for(int i_type = 0; i_type < 3; i_type++){
+				h1D_g[i][i_ran][i_type] = new TH1D( Form("h1D_g%d_%d_%d_%s",i,i_ran,i_type,unique_label.c_str() ) , Form("h1D_g%d_%d_%d_%s",i,i_ran,i_type,unique_label.c_str() ) , 100, -2. ,2. ) ; 
+				h1D_f[i][i_ran][i_type] = new TH1D( Form("h1D_f%d_%d_%d_%s",i,i_ran,i_type,unique_label.c_str() ) , Form("h1D_f%d_%d_%d_%s",i,i_ran,i_type,unique_label.c_str() ) , 100, -2. ,2. ) ; 
+			}
+		}
+		
+	}
+
+	for(int i=0;i<9;i++){
+		for(int j=0;j<9;j++){
+			for(int i_ran = 0; i_ran < Range_Bin; i_ran++){
+				for(int i_type = 0; i_type < 3; i_type++){
+					h1D_G[i][j][i_ran][i_type] = new TH1D( Form("h1D_G%d%d_%d_%d_%s",i,j,i_ran,i_type,unique_label.c_str() ) , Form("h1D_G%d%d_%d_%d_%s",i,j,i_ran,i_type,unique_label.c_str() ) , 100, -2. ,2. ) ; 
+				}
+			}			
+		}
+	}
+
+	
+
+
 
 	//
 	h1D_Trigger       = new TH1D(Form("h1D_Trigger_%s",unique_label.c_str()),Form("h1D_Trigger_%s",unique_label.c_str()),6,0.5,6.5);
@@ -271,34 +254,25 @@ void ntp_Lambda_Histogram::Fill_PairPlots(TLorentzVector *v1, TLorentzVector *v2
 
 
 
-
-void ntp_Lambda_Histogram::Fill_DensityMatrix(int type_bin , int track_bin,int range_bin,double weight ){
-	h1D_B_a_1[range_bin][track_bin][type_bin]->Fill( Calculator->B_a_1 ,weight);      
-	h1D_B_a_2[range_bin][track_bin][type_bin]->Fill( Calculator->B_a_2 ,weight);		
-	h1D_B_a_3[range_bin][track_bin][type_bin]->Fill( Calculator->B_a_3 ,weight);		
-
-	h1D_B_b_1[range_bin][track_bin][type_bin]->Fill( Calculator->B_b_1 ,weight);		
-	h1D_B_b_2[range_bin][track_bin][type_bin]->Fill( Calculator->B_b_2 ,weight);		
-	h1D_B_b_3[range_bin][track_bin][type_bin]->Fill( Calculator->B_b_3 ,weight);		
-
-	h1D_C_11[range_bin][track_bin][type_bin]->Fill( Calculator->C_11 ,weight);		
-	h1D_C_12[range_bin][track_bin][type_bin]->Fill( Calculator->C_12 ,weight);		
-	h1D_C_13[range_bin][track_bin][type_bin]->Fill( Calculator->C_13 ,weight);		
-
-	h1D_C_21[range_bin][track_bin][type_bin]->Fill( Calculator->C_21 ,weight);		
-	h1D_C_22[range_bin][track_bin][type_bin]->Fill( Calculator->C_22 ,weight);		
-	h1D_C_23[range_bin][track_bin][type_bin]->Fill( Calculator->C_23 ,weight);		
-
-
-	h1D_C_31[range_bin][track_bin][type_bin]->Fill( Calculator->C_31 ,weight);		
-	h1D_C_32[range_bin][track_bin][type_bin]->Fill( Calculator->C_32 ,weight);		
-	h1D_C_33[range_bin][track_bin][type_bin]->Fill( Calculator->C_33 ,weight);		
-
-	h1D_cos_theta_star_Lab[range_bin][track_bin][type_bin]->Fill(Calculator->cos_theta_star_Lab,weight);				
-	h1D_cos_theta_star_PairRest[range_bin][track_bin][type_bin]->Fill(Calculator->cos_theta_star_PairRest,weight);
-
-	
+void ntp_Lambda_Histogram::Fill_f(int type_bin ,  int range_bin){
+	for(int i=0; i< 9;i++){
+		h1D_f[i][range_bin][type_bin]->Fill(Calculator->f[i]);
+	}
 }
+
+void ntp_Lambda_Histogram::Fill_gAndG(int type_bin ,  int range_bin,double weight){
+	
+	for(int i=0; i< 9;i++){
+		h1D_g[i][range_bin][type_bin]->Fill(Calculator->f[i],weight);
+	}
+
+	for(int i=0;i<9;i++){
+		for(int j =0 ;j <9;j++){
+			h1D_G[i][j][range_bin][type_bin]->Fill(Calculator->ff[i][j],weight);
+		}
+	}
+
+}	
 
 
 void ntp_Lambda_Histogram::Reset(){
@@ -318,44 +292,43 @@ void ntp_Lambda_Histogram::Reset(){
 	
 
 	for(int i_r=0;i_r < Range_Bin ; i_r ++){
-		for(int i_trk = 0 ; i_trk < NTrks_Bin;i_trk++){
 			for(int i_t=0;i_t < 3; i_t++){
-				h2D_L1Mass_L2Mass[i_r][i_trk][i_t]->Reset("ICES");
-				h2D_L1Pt_L2Pt[i_r][i_trk][i_t]->Reset("ICES");
-				h2D_L1Phi_L2Phi[i_r][i_trk][i_t]->Reset("ICES");
-				h2D_L1Eta_L2Eta[i_r][i_trk][i_t]->Reset("ICES");
+				h2D_L1Mass_L2Mass[i_r][i_t]->Reset("ICES");
+				h2D_L1Pt_L2Pt[i_r][i_t]->Reset("ICES");
+				h2D_L1Phi_L2Phi[i_r][i_t]->Reset("ICES");
+				h2D_L1Eta_L2Eta[i_r][i_t]->Reset("ICES");
 
-				h1D_B_a_1[i_r][i_trk][i_t]->Reset("ICES");
-				h1D_B_a_2[i_r][i_trk][i_t]->Reset("ICES");
-				h1D_B_a_3[i_r][i_trk][i_t]->Reset("ICES");
-
-				h1D_B_b_1[i_r][i_trk][i_t]->Reset("ICES");
-				h1D_B_b_2[i_r][i_trk][i_t]->Reset("ICES");
-				h1D_B_b_3[i_r][i_trk][i_t]->Reset("ICES");
-
-				h1D_C_11[i_r][i_trk][i_t]->Reset("ICES");
-				h1D_C_12[i_r][i_trk][i_t]->Reset("ICES");
-				h1D_C_13[i_r][i_trk][i_t]->Reset("ICES");
-
-				h1D_C_21[i_r][i_trk][i_t]->Reset("ICES");
-				h1D_C_22[i_r][i_trk][i_t]->Reset("ICES");
-				h1D_C_23[i_r][i_trk][i_t]->Reset("ICES");
-
-
-				h1D_C_31[i_r][i_trk][i_t]->Reset("ICES");
-				h1D_C_32[i_r][i_trk][i_t]->Reset("ICES");
-				h1D_C_33[i_r][i_trk][i_t]->Reset("ICES");
-
-				h1D_cos_theta_star_Lab[i_r][i_trk][i_t]->Reset("ICES");
-				h1D_cos_theta_star_PairRest[i_r][i_trk][i_t]->Reset("ICES");
 			}
-		}
+		
 	}
+
 
 	
 	for(int i_t=0;i_t<3;i_t++){
 		h2D_PairMass_deltaR[i_t]->Reset("ICES");
 	}
+
+
+	for(int i=0; i < 9; i++){
+		for(int i_ran = 0; i_ran < Range_Bin; i_ran++){
+			for(int i_type = 0; i_type < 3; i_type++){
+				h1D_g[i][i_ran][i_type] ->Reset("ICES");
+				h1D_f[i][i_ran][i_type] ->Reset("ICES");
+			}
+		}
+		
+	}
+
+	for(int i=0;i<9;i++){
+		for(int j=0;j<9;j++){
+			for(int i_ran = 0; i_ran < Range_Bin; i_ran++){
+				for(int i_type = 0; i_type < 3; i_type++){
+					h1D_G[i][j][i_ran][i_type] ->Reset("ICES");
+				}
+			}			
+		}
+	}
+
 
 	
 }
@@ -387,38 +360,12 @@ void ntp_Lambda_Histogram::WriteAll(){
 	
 
 	for(int i_r=0;i_r < Range_Bin ; i_r ++){
-		for( int i_trk =0; i_trk < NTrks_Bin;i_trk++){
 			for(int i_t=0;i_t < 3; i_t++){
-				h2D_L1Mass_L2Mass[i_r][i_trk][i_t]->Write();
-				h2D_L1Pt_L2Pt[i_r][i_trk][i_t]->Write();
-				h2D_L1Phi_L2Phi[i_r][i_trk][i_t]->Write();
-				h2D_L1Eta_L2Eta[i_r][i_trk][i_t]->Write();
-
-				h1D_B_a_1[i_r][i_trk][i_t]->Write();
-				h1D_B_a_2[i_r][i_trk][i_t]->Write();
-				h1D_B_a_3[i_r][i_trk][i_t]->Write();
-
-				h1D_B_b_1[i_r][i_trk][i_t]->Write();
-				h1D_B_b_2[i_r][i_trk][i_t]->Write();
-				h1D_B_b_3[i_r][i_trk][i_t]->Write();
-
-				h1D_C_11[i_r][i_trk][i_t]->Write();
-				h1D_C_12[i_r][i_trk][i_t]->Write();
-				h1D_C_13[i_r][i_trk][i_t]->Write();
-
-				h1D_C_21[i_r][i_trk][i_t]->Write();
-				h1D_C_22[i_r][i_trk][i_t]->Write();
-				h1D_C_23[i_r][i_trk][i_t]->Write();
-
-
-				h1D_C_31[i_r][i_trk][i_t]->Write();
-				h1D_C_32[i_r][i_trk][i_t]->Write();
-				h1D_C_33[i_r][i_trk][i_t]->Write();
-
-				h1D_cos_theta_star_Lab[i_r][i_trk][i_t]->Write();
-				h1D_cos_theta_star_PairRest[i_r][i_trk][i_t]->Write();
+				h2D_L1Mass_L2Mass[i_r][i_t]->Write();
+				h2D_L1Pt_L2Pt[i_r][i_t]->Write();
+				h2D_L1Phi_L2Phi[i_r][i_t]->Write();
+				h2D_L1Eta_L2Eta[i_r][i_t]->Write();
 			}
-		}
 		
 	}
 
@@ -426,6 +373,29 @@ void ntp_Lambda_Histogram::WriteAll(){
 	for(int i_t=0;i_t<3;i_t++){
 		h2D_PairMass_deltaR[i_t]->Write();
 	}
+
+
+	for(int i=0; i < 9; i++){
+		for(int i_ran = 0; i_ran < Range_Bin; i_ran++){
+			for(int i_type = 0; i_type < 3; i_type++){
+				h1D_g[i][i_ran][i_type] ->Write();
+				h1D_f[i][i_ran][i_type] ->Write();
+			}
+		}
+		
+	}
+
+	for(int i=0;i<9;i++){
+		for(int j=0;j<9;j++){
+			for(int i_ran = 0; i_ran < Range_Bin; i_ran++){
+				for(int i_type = 0; i_type < 3; i_type++){
+					h1D_G[i][j][i_ran][i_type] ->Write();
+				}
+			}			
+		}
+	}
+
+
 	h1D_Trigger      ->Write();
 	h1D_MB_Trigger   ->Write();
 	h1D_HM_Trigger   ->Write();

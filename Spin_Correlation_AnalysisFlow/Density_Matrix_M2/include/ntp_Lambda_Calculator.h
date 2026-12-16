@@ -21,27 +21,13 @@ public :
 	double theta_2; 
 	double phi_2;
 
-	double B_a_1; 
-	double B_a_2;
-	double B_a_3;
-
-	double B_b_1;
-	double B_b_2;
-	double B_b_3;
-
-	double C_11;
-	double C_12;
-	double C_13;
-
-	double C_21;
-	double C_22;
-	double C_23;
-
-	double C_31;
-	double C_32;
-	double C_33;
 	double cos_theta_star_Lab;
 	double cos_theta_star_PairRest;
+
+
+	double f[9] = {0.};
+	double ff[9][9] = {0.};
+
 	ntp_Lambda_Calculator();
 	ntp_Lambda_Calculator(TLorentzVector *lambda1,TLorentzVector *proton1,TLorentzVector *pion1, TLorentzVector *lambda2,TLorentzVector *proton2, TLorentzVector *pion2);
 	
@@ -52,7 +38,9 @@ public :
 	void Calculation();
 
 };
-ntp_Lambda_Calculator::ntp_Lambda_Calculator(){}
+ntp_Lambda_Calculator::ntp_Lambda_Calculator(){
+
+}
 ntp_Lambda_Calculator::ntp_Lambda_Calculator(TLorentzVector *lambda1,TLorentzVector *proton1,TLorentzVector *pion1, TLorentzVector *lambda2,TLorentzVector *proton2, TLorentzVector *pion2)
 
 {
@@ -71,25 +59,7 @@ void ntp_Lambda_Calculator::Reset(){
 	theta_2   = 0.; 
 	phi_2     = 0.;
 
-	B_a_1     = 0.; 
-	B_a_2     = 0.;
-	B_a_3     = 0.;
-
-	B_b_1     = 0.;
-	B_b_2     = 0.;
-	B_b_3     = 0.;
-
-	C_11      = 0.;
-	C_12      = 0.;
-	C_13      = 0.;
-
-	C_21      = 0.;
-	C_22      = 0.;
-	C_23      = 0.;
-
-	C_31      = 0.;
-	C_32      = 0.;
-	C_33      = 0.;
+	
 	cos_theta_star_Lab= 0.;
 	cos_theta_star_PairRest= 0.;
 }	
@@ -109,26 +79,14 @@ void ntp_Lambda_Calculator::Reset(TLorentzVector *lambda1,TLorentzVector *proton
 	phi_1     = 0.;
 	theta_2   = 0.; 
 	phi_2     = 0.;
-
-	B_a_1     = 0.; 
-	B_a_2     = 0.;
-	B_a_3     = 0.;
-
-	B_b_1     = 0.;
-	B_b_2     = 0.;
-	B_b_3     = 0.;
-
-	C_11      = 0.;
-	C_12      = 0.;
-	C_13      = 0.;
-
-	C_21      = 0.;
-	C_22      = 0.;
-	C_23      = 0.;
-
-	C_31      = 0.;
-	C_32      = 0.;
-	C_33      = 0.;
+	for(int i=0 ; i < 9 ;i++){
+		f[i] = 0.;
+	}
+	for(int i =0 ; i < 9 ; i++){
+		for(int j =0 ; j < 9 ;j++){
+			ff[i][j] = 0;
+		}
+	}
 	cos_theta_star_Lab= 0.;
 	cos_theta_star_PairRest= 0.;
 }
@@ -209,26 +167,29 @@ void ntp_Lambda_Calculator::Calculation(){
     theta_2 = proton_2.Theta();
     phi_2   = proton_2.Phi();
 
-    B_a_1 = TMath::Sin(theta_1) * TMath::Cos(phi_1);
-    B_a_2 = TMath::Sin(theta_1) * TMath::Sin(phi_1);
-    B_a_3 = TMath::Cos(theta_1); 
-    B_b_1 = TMath::Sin(theta_2) * TMath::Cos(phi_2);
-    B_b_2 = TMath::Sin(theta_2) * TMath::Sin(phi_2);
-    B_b_3 = TMath::Cos(theta_2);
+   
 
-    C_11 = TMath::Sin(theta_1) * TMath::Cos(phi_1) * TMath::Sin(theta_2) * TMath::Cos(phi_2);
-    C_12 = TMath::Sin(theta_1) * TMath::Cos(phi_1) * TMath::Sin(theta_2) * TMath::Sin(phi_2);
-    C_13 = TMath::Sin(theta_1) * TMath::Cos(phi_1) * TMath::Cos(theta_2);
+    f[0] = TMath::Sin(theta_1) * TMath::Cos(phi_1) * TMath::Sin(theta_2) * TMath::Cos(phi_2);
+    f[1] = TMath::Sin(theta_1) * TMath::Cos(phi_1) * TMath::Sin(theta_2) * TMath::Sin(phi_2);
+    f[2] = TMath::Sin(theta_1) * TMath::Cos(phi_1) * TMath::Cos(theta_2);
          
-    C_21 = TMath::Sin(theta_1) * TMath::Sin(phi_1) * TMath::Sin(theta_2) * TMath::Cos(phi_2);
-    C_22 = TMath::Sin(theta_1) * TMath::Sin(phi_1) * TMath::Sin(theta_2) * TMath::Sin(phi_2);
-    C_23 = TMath::Sin(theta_1) * TMath::Sin(phi_1) * TMath::Cos(theta_2);
+    f[3] = TMath::Sin(theta_1) * TMath::Sin(phi_1) * TMath::Sin(theta_2) * TMath::Cos(phi_2);
+    f[4] = TMath::Sin(theta_1) * TMath::Sin(phi_1) * TMath::Sin(theta_2) * TMath::Sin(phi_2);
+    f[5] = TMath::Sin(theta_1) * TMath::Sin(phi_1) * TMath::Cos(theta_2);
          
-    C_31 = TMath::Cos(theta_1) * TMath::Sin(theta_2) * TMath::Cos(phi_2);
-    C_32 = TMath::Cos(theta_1) * TMath::Sin(theta_2) * TMath::Sin(phi_2);
-    C_33 = TMath::Cos(theta_1) * TMath::Cos(theta_2);
+    f[6] = TMath::Cos(theta_1) * TMath::Sin(theta_2) * TMath::Cos(phi_2);
+    f[7] = TMath::Cos(theta_1) * TMath::Sin(theta_2) * TMath::Sin(phi_2);
+    f[8] = TMath::Cos(theta_1) * TMath::Cos(theta_2);
     
     cos_theta_star_PairRest = TMath::Sin(theta_1) * TMath::Cos(phi_1) * TMath::Sin(theta_2) * TMath::Cos(phi_2) + TMath::Sin(theta_1) * TMath::Sin(phi_1) * TMath::Sin(theta_2) * TMath::Sin(phi_2) + TMath::Cos(theta_1) * TMath::Cos(theta_2);    
+
+
+    for(int i=0; i < 9;i++){
+    	for(int j=0; j< 9;j++){
+    		ff[i][j]=f[i]*f[j];
+    	}
+    }
+
 
 
 }
