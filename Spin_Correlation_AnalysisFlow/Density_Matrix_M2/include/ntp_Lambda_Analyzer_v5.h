@@ -78,7 +78,7 @@ ntp_Lambda_Analyzer::ntp_Lambda_Analyzer(){
 
 }
 
-ntp_Lambda_Analyzer::ntp_Lambda_Analyzer(ntp_Lambda_Reader *reader1, ntp_Lambda_Reader *reader2, ntp_Lambda_Calculator *calculator, ntp_Lambda_Histogram *SE_hisogram,ntp_Lambda_Histogram *ME_hisogram,ntp_Lambda_MixTreeReader *mixtreeReader, ntp_Lambda_EventSelecter *eventSelecter, ntp_Lambda_LambdaSelecter *lambdaSelecter )
+ntp_Lambda_Analyzer::ntp_Lambda_Analyzer(ntp_Lambda_Reader *reader1, ntp_Lambda_Reader *reader2, ntp_Lambda_Calculator *calculator, ntp_Lambda_Histogram *SE_hisogram,ntp_Lambda_MixTreeReader *mixtreeReader, ntp_Lambda_EventSelecter *eventSelecter, ntp_Lambda_LambdaSelecter *lambdaSelecter )
 : SameEvent_Reader(reader1),MixEvent_Reader(reader2),Calculator(calculator),SE_Histogramer(SE_hisogram), MixTreeReader(mixtreeReader), EventSelecter(eventSelecter), LambdaSelecter(lambdaSelecter)
 {
 
