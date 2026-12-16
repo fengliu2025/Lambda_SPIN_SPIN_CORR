@@ -509,12 +509,12 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 
 		for(int ir = 0; ir <Range_Type.size();ir++){
 			for(int i=0;i<9;i++){
-				SE_Histogramer->h1D_g[i][ir][Pair_Type]->Fill(g_tmp_mean[i]);
+				SE_Histogramer->h1D_g[i][Range_Type[ir]][Pair_Type]->Fill(g_tmp_mean[i]);
 			}
 
 			for(int i=0;i<9;i++){
 				for(int j=0;j<9;j++){
-					SE_Histogramer->h1D_G[i][j][ir][Pair_Type]->Fill(G_tmp_mean[i][j]);	
+					SE_Histogramer->h1D_G[i][j][Range_Type[ir]][Pair_Type]->Fill(G_tmp_mean[i][j]);	
 				}
 			}	
 		}
