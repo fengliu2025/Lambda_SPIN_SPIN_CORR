@@ -229,10 +229,10 @@ void ntp_Lambda_Histogram::Fill_QAplots(std::vector<int> GoodLambdaFlag){
 
 
 void ntp_Lambda_Histogram::Fill_PairPlots(TLorentzVector *v1, TLorentzVector *v2,int type_bin,int range_bin,double weight){
-	h2D_L1Mass_L2Mass[range_bin][track_bin][type_bin]->Fill(v1->M(),v2->M(),weight);          
-	h2D_L1Pt_L2Pt[range_bin][track_bin][type_bin]->Fill(v1->Pt(),v2->Pt(),weight);					
-	h2D_L1Phi_L2Phi[range_bin][track_bin][type_bin]->Fill(v1->Phi(),v2->Phi(),weight);		
-	h2D_L1Eta_L2Eta[range_bin][track_bin][type_bin]->Fill(v1->Eta(),v2->Eta(),weight);		
+	h2D_L1Mass_L2Mass[range_bin][type_bin]->Fill(v1->M(),v2->M(),weight);          
+	h2D_L1Pt_L2Pt[range_bin][type_bin]->Fill(v1->Pt(),v2->Pt(),weight);					
+	h2D_L1Phi_L2Phi[range_bin][type_bin]->Fill(v1->Phi(),v2->Phi(),weight);		
+	h2D_L1Eta_L2Eta[range_bin][type_bin]->Fill(v1->Eta(),v2->Eta(),weight);		
 
 	TLorentzVector pair = (*v1)+(*v2);
 	double delta_y = v1->Rapidity() - v2->Rapidity();
