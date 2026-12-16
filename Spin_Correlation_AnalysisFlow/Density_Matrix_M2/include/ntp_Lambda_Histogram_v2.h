@@ -82,7 +82,7 @@ public :
 	ntp_Lambda_Histogram(ntp_Lambda_Reader *reader,ntp_Lambda_Calculator *calculator,std::string outPutFile,std::string label);
 	void InitHitogram();
 	void Fill_QAplots(std::vector<int> GoodLambdaFlag);
-	void Fill_PairPlots(TLorentzVector *v1, TLorentzVector*v2, int track_bin ,int range_bin,double weight=1.0);
+	void Fill_PairPlots(TLorentzVector *v1, TLorentzVector*v2,int range_bin,double weight=1.0);
 	void Fill_f(int type_bin ,  int range_bin) ;
 	void Fill_gAndG(int type_bin ,  int range_bin, double weight) ;
 	void Reset();
@@ -228,7 +228,7 @@ void ntp_Lambda_Histogram::Fill_QAplots(std::vector<int> GoodLambdaFlag){
 
 
 
-void ntp_Lambda_Histogram::Fill_PairPlots(TLorentzVector *v1, TLorentzVector *v2,int type_bin,int track_bin,int range_bin,double weight){
+void ntp_Lambda_Histogram::Fill_PairPlots(TLorentzVector *v1, TLorentzVector *v2,int type_bin,int range_bin,double weight){
 	h2D_L1Mass_L2Mass[range_bin][track_bin][type_bin]->Fill(v1->M(),v2->M(),weight);          
 	h2D_L1Pt_L2Pt[range_bin][track_bin][type_bin]->Fill(v1->Pt(),v2->Pt(),weight);					
 	h2D_L1Phi_L2Phi[range_bin][track_bin][type_bin]->Fill(v1->Phi(),v2->Phi(),weight);		
