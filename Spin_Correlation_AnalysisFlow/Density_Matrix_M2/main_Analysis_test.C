@@ -122,7 +122,7 @@ int main(int argc, char*argv[]){
 	ntp_Lambda_Histogram *mySE_Histogram = new ntp_Lambda_Histogram(mySameEventReader,myCalculator,SE_OutPutFile,"SE");
 	//ntp_Lambda_Histogram *myME_Histogram = new ntp_Lambda_Histogram(mySameEventReader,myCalculator,ME_OutPutFile,"ME");
 	mySE_Histogram->InitHitogram();
-	myME_Histogram->InitHitogram();
+	//myME_Histogram->InitHitogram();
 
 	ntp_Lambda_EventSelecter *myEventSelecter = new ntp_Lambda_EventSelecter();
 	//myEventSelecter->AllowedTriggerId.push_back(910001);

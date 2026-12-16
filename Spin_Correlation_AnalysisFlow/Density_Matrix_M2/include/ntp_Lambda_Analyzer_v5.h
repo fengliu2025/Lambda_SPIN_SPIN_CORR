@@ -426,7 +426,7 @@ int ntp_Lambda_Analyzer::Analyze_Pair(int i_lambda,int j_lambda,int i_event,int 
 			//Fill the pair plots 
 			//Fill f
 			SE_Histogramer->Fill_f(Pair_Type,Range_Type[ir]);
-			SE_Histogramer->Fill_PairPlots(&Lambda1,&Lambda2,Pair_Type,NTrks_Type[it],Range_Type[ir]); 
+			SE_Histogramer->Fill_PairPlots(&Lambda1,&Lambda2,Pair_Type,Range_Type[ir]); 
 
 			
 		}
