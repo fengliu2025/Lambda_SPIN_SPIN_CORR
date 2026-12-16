@@ -82,7 +82,7 @@ public :
 	ntp_Lambda_Histogram(ntp_Lambda_Reader *reader,ntp_Lambda_Calculator *calculator,std::string outPutFile,std::string label);
 	void InitHitogram();
 	void Fill_QAplots(std::vector<int> GoodLambdaFlag);
-	void Fill_PairPlots(TLorentzVector *v1, TLorentzVector*v2,int range_bin,double weight=1.0);
+	void Fill_PairPlots(TLorentzVector *v1, TLorentzVector*v2,int type_bin,int range_bin, double weight=1.0);
 	void Fill_f(int type_bin ,  int range_bin) ;
 	void Fill_gAndG(int type_bin ,  int range_bin, double weight) ;
 	void Reset();
