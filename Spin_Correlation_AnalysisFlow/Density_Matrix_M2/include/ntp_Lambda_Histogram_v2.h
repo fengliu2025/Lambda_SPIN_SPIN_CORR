@@ -49,7 +49,7 @@ public :
 
 	//Histograms for Pair Plots
 	TH2D *h2D_L1Mass_L2Mass[Range_Bin][3];
-	TH2D *h2D_L1Pt_L2Pt[Range_Bin][NTrks_Bin][3];
+	TH2D *h2D_L1Pt_L2Pt[Range_Bin][3];
 	TH2D *h2D_L1Phi_L2Phi[Range_Bin][3];
 	TH2D *h2D_L1Eta_L2Eta[Range_Bin][3];
 
@@ -137,7 +137,7 @@ void ntp_Lambda_Histogram::InitHitogram(){
 				h2D_L1Eta_L2Eta[i_ran][i_type]   = new TH2D(Form("h2D_L1Eta_L2Eta_%d_%d_%s",i_ran,i_type,unique_label.c_str()),Form("h2D_L1Eta_L2Eta_%d_%d_%s",i_ran,i_type,unique_label.c_str()),100,-3,3,100,-3,3);
 
 			}
-		}
+		
 	}
 
 
